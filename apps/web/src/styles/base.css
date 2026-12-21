@@ -1765,7 +1765,10 @@ input.switch:focus-visible {
 }
 
 @media (max-width: 560px) {
-  .header-actions .button {
+  .header-inner {
+    gap: 20px;
+  }
+  .header-actions .button.primary {
     display: none;
   }
   .lede {
@@ -1791,7 +1794,14 @@ input.switch:focus-visible {
 
 @media (max-width: 380px) {
   .header-inner {
-    gap: 12px;
+    gap: 8px;
+  }
+  .site-header nav,
+  .header-actions {
+    gap: 0;
+  }
+  .site-header nav a {
+    padding: 6px;
   }
   .toolbar-actions button {
     padding: 0 8px;

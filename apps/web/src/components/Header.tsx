@@ -47,6 +47,9 @@ export function Header({ current }: { current: 'home' | 'app' | 'guide' }) {
           {link('/guide/', 'Guide', 'guide')}
         </nav>
         <div className="header-actions">
+          <a className="button icon-button ghost" href={REPO_URL} aria-label="Source code on GitHub" title="Source code on GitHub">
+            <Icon name="github" />
+          </a>
           <ThemeToggle />
           {current !== 'app' && (
             <a className="button primary small" href="/app/">
