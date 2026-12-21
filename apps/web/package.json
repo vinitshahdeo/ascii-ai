@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "assets": "node scripts/copy-assets.mjs",
+    "og": "node scripts/og-image.mjs",
     "dev": "node scripts/copy-assets.mjs && vite",
     "build": "node scripts/copy-assets.mjs && tsc -p tsconfig.json --noEmit && vite build",
     "preview": "vite preview --port 4173 --strictPort",

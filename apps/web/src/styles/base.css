@@ -168,6 +168,19 @@ p {
   display: block;
 }
 
+/* Prerendered diagrams are drawn for the light theme: in dark mode, keep their space but hide them until React takes over. */
+[data-prerendered] {
+  display: contents;
+}
+
+:root[data-theme='dark'] [data-prerendered] :is(.demo-svg, .guide-svg, .thumb) {
+  background: none !important;
+}
+
+:root[data-theme='dark'] [data-prerendered] :is(.demo-svg, .guide-svg) svg {
+  visibility: hidden;
+}
+
 .muted {
   color: var(--muted);
 }

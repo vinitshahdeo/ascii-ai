@@ -98,7 +98,7 @@ function Example({ ascii, title }: { ascii: string; title: string }) {
   );
 }
 
-function Guide() {
+export function Guide() {
   const toast = useToast();
   return (
     <>
@@ -194,10 +194,11 @@ function Guide() {
   );
 }
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <ToastProvider>
-      <Guide />
-    </ToastProvider>
-  </StrictMode>,
-);
+if (!import.meta.env.SSR)
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <ToastProvider>
+        <Guide />
+      </ToastProvider>
+    </StrictMode>,
+  );

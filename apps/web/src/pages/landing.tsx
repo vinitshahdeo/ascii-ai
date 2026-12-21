@@ -61,30 +61,33 @@ function Demo() {
   );
 }
 
+// trees read best as a top-down hierarchy; everything else keeps the ASCII layout
+const isTree = (id: string) => id.includes('tree');
+
 function Gallery() {
   const [pageTheme] = usePageTheme();
-  const [cards, setCards] = useState<((typeof EXAMPLES)[number] & { svg: string; href: string })[]>([]);
+  // the cards show straight away; their drawings follow
+  const [svgs, setSvgs] = useState<Record<string, string>>({});
   useEffect(() => {
     let live = true;
     Promise.all(
       EXAMPLES.map(async (ex) => {
-        // trees read best as a top-down hierarchy; everything else keeps the ASCII layout
-        const tree = ex.id.includes('tree');
         const { svg } = await convert(ex.ascii, {
           semantic: true,
           icons: true,
           theme: pageTheme,
           title: ex.title,
-          ...(tree ? { mode: 'auto' as const, direction: 'TB' as const } : {}),
+          ...(isTree(ex.id) ? { mode: 'auto' as const, direction: 'TB' as const } : {}),
         });
-        const href = `/app/${buildHash(ex.ascii, { ...DEFAULT_OPTIONS, theme: pageTheme, ...(tree ? { layout: 'auto' as const, direction: 'TB' as const } : {}) })}`;
-        return { ...ex, svg, href };
+        return [ex.id, svg] as const;
       }),
-    ).then((c) => live && setCards(c));
+    ).then((entries) => live && setSvgs(Object.fromEntries(entries)));
     return () => {
       live = false;
     };
   }, [pageTheme]);
+  const href = (ex: (typeof EXAMPLES)[number]) =>
+    `/app/${buildHash(ex.ascii, { ...DEFAULT_OPTIONS, theme: pageTheme, ...(isTree(ex.id) ? { layout: 'auto' as const, direction: 'TB' as const } : {}) })}`;
   return (
     <section className="gallery" aria-labelledby="gallery-title">
       <div className="section-head">
@@ -92,10 +95,10 @@ function Gallery() {
         <p className="lede">Open any of these in the editor and change it.</p>
       </div>
       <ul>
-        {cards.map((c) => (
+        {EXAMPLES.map((c) => (
           <li key={c.id}>
-            <a href={c.href} className="card">
-              <div className="thumb" style={{ background: palette('clean', pageTheme).background }} dangerouslySetInnerHTML={{ __html: c.svg }} />
+            <a href={href(c)} className="card">
+              <div className="thumb" style={{ background: palette('clean', pageTheme).background }} dangerouslySetInnerHTML={{ __html: svgs[c.id] ?? '' }} />
               <div className="card-body">
                 <strong>{c.title}</strong>
                 <span>{c.blurb}</span>
@@ -109,7 +112,7 @@ function Gallery() {
   );
 }
 
-function Landing() {
+export function Landing() {
   const split = APP_TAGLINE.indexOf('. ');
   return (
     <>
@@ -178,8 +181,9 @@ function Landing() {
   );
 }
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <Landing />
-  </StrictMode>,
-);
+if (!import.meta.env.SSR)
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <Landing />
+    </StrictMode>,
+  );

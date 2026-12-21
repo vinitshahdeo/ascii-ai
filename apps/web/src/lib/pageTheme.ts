@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 export type PageTheme = 'light' | 'dark';
 
 function current(): PageTheme {
+  if (typeof document === 'undefined') return 'light'; // prerendering
   return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
 }
 

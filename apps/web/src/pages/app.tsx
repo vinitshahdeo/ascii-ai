@@ -95,6 +95,7 @@ function App() {
     <>
       <Header current="app" />
       <main className="app-main">
+        <h1 className="sr-only">ASCII diagram editor</h1>
         <div className="toolbar" role="toolbar" aria-label="Diagram options">
           <label className="select">
             <span className="sr-only">Load an example</span>

@@ -67,6 +67,16 @@ pnpm test         # Vitest for the engine, Playwright for the website
 
 Playwright needs a browser the first time: `pnpm --filter @ascii-ai/web exec playwright install chromium`.
 
+### Deployment
+
+`apps/web/dist` is a static site and can be hosted anywhere. Set `SITE_URL` when building so that canonical links, link previews, structured data and the sitemap use the right address. On Vercel it defaults to the project's production domain.
+
+```sh
+SITE_URL=https://your-domain.com pnpm build
+```
+
+Page titles and descriptions live in `apps/web/src/seo.ts`. Run `pnpm --filter @ascii-ai/web og` to redraw the link preview image.
+
 ## Third-party licenses
 
 Dependencies are MIT, ISC or Apache-2.0 licensed, except:

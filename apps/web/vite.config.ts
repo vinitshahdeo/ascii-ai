@@ -1,18 +1,24 @@
 import { resolve } from 'node:path';
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { prerender } from './plugins/prerender.ts';
+import { seo, siteOrigin } from './plugins/seo.ts';
 import { APP_NAME, APP_TAGLINE } from './src/brand.ts';
 
 const root = import.meta.dirname;
 
-export default defineConfig({
+const shared = {
   resolve: {
     // use the engine's source directly: no build step in between, one copy of the code
     alias: { '@ascii-ai/core': resolve(root, '../../packages/core/src/index.ts') },
   },
   // Excalidraw's build checks this at runtime
   define: { 'process.env.IS_PREACT': JSON.stringify('false') },
+};
+
+export default defineConfig(({ mode }) => ({
+  ...shared,
   server: { fs: { allow: [resolve(root, '../..')] } },
   build: {
     target: 'es2022',
@@ -27,6 +33,8 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    seo(siteOrigin(loadEnv(mode, root, ''))),
+    prerender(root, shared),
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'script-defer',
@@ -51,13 +59,13 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}', 'fonts/Excalifont/*.woff2', 'fonts/Assistant/*.woff2'],
         // Excalidraw lazily loads Mermaid, KaTeX and its translations for features we don't use;
         // they are cached on first use instead of being precached.
-        globIgnores: ['**/assets/*Diagram*', '**/assets/katex*', '**/assets/cytoscape*', '**/assets/mermaid*', '**/assets/*-[A-Z][A-Z]-*.js', '**/assets/dagre*', '**/assets/d3-*'],
+        globIgnores: ['og.png', '**/assets/*Diagram*', '**/assets/katex*', '**/assets/cytoscape*', '**/assets/mermaid*', '**/assets/*-[A-Z][A-Z]-*.js', '**/assets/dagre*', '**/assets/d3-*'],
         runtimeCaching: [
           { urlPattern: ({ url }) => url.pathname.startsWith('/assets/') || url.pathname.startsWith('/fonts/'), handler: 'CacheFirst', options: { cacheName: 'lazy-assets' } },
         ],
-        navigateFallbackDenylist: [/^\/fonts\//],
+        navigateFallbackDenylist: [/^\/fonts\//, /^\/(robots\.txt|sitemap\.xml|og\.png)$/],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
       },
     }),
   ],
-});
+}));

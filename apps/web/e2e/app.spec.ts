@@ -225,6 +225,29 @@ test.describe('site', () => {
     expect(text).toContain('──(HTTPS)──>');
   });
 
+  test('pages carry their own search and social metadata', async ({ request }) => {
+    const heads = await Promise.all(['/', '/app/', '/guide/'].map(async (path) => (await request.get(path)).text()));
+    const all = (re: RegExp) => heads.map((h) => h.match(re)?.[1]);
+    for (const values of [all(/<title>(.+?)<\/title>/), all(/<meta name="description" content="(.+?)"/)]) {
+      expect(values.every(Boolean)).toBe(true);
+      expect(new Set(values).size).toBe(3);
+    }
+    for (const h of heads) expect(h).toMatch(/<meta property="og:image" content="[^"]*\/og\.png"/);
+    const image = await request.get('/og.png');
+    expect(image.headers()['content-type']).toBe('image/png');
+    expect(await (await request.get('/robots.txt')).text()).toContain('Allow: /');
+  });
+
+  test('landing page and guide are readable without JavaScript', async ({ browser }) => {
+    const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
+    await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Your AI drew it in ASCII. Get the real diagram.');
+    await expect(page.locator('.gallery .card')).toHaveCount(12);
+    await page.goto('/guide/');
+    await expect(page.getByRole('heading', { name: 'Edge labels' })).toBeVisible();
+    await expect(page.getByTestId('prompt-snippet')).toContainText('[API Gateway]');
+  });
+
   test('works offline after the first visit (PWA)', async ({ page, context }) => {
     await page.goto('/app/');
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));

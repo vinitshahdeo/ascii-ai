@@ -10,7 +10,7 @@ export function browserMeasure(style: RenderStyle): MeasureText {
     const key = `${style}|${weight}|${fontSize}|${text}`;
     const hit = cache.get(key);
     if (hit !== undefined) return hit;
-    ctx ??= document.createElement('canvas').getContext('2d');
+    if (typeof document !== 'undefined') ctx ??= document.createElement('canvas').getContext('2d');
     if (!ctx) return text.length * fontSize * 0.55;
     // labels render at weight 500
     ctx.font = `${weight === 'bold' ? 600 : 500} ${fontSize}px ${family}`;
