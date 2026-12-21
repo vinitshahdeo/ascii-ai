@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { convert, palette } from '@ascii-ai/core';
 import { APP_TAGLINE } from '../brand';
 import { Footer, Header } from '../components/Header';
+import { Icon } from '../components/Icon';
 import { Segmented } from '../components/Segmented';
 import { EXAMPLES, GOLDEN } from '../lib/examples';
 import { buildHash, DEFAULT_OPTIONS, type DiagramOptions } from '../lib/options';
@@ -17,22 +18,37 @@ function Demo() {
   const state = useDiagram(GOLDEN, options, 'WebSocket architecture diagram');
   return (
     <div className="demo">
+      <div className="demo-bar">
+        <span className="demo-dots" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="demo-title">websocket-gateway.txt</span>
+        <Segmented
+          label="Demo style"
+          value={style}
+          onChange={setStyle}
+          options={[
+            { value: 'clean', label: 'Clean' },
+            { value: 'sketch', label: 'Sketch' },
+          ]}
+        />
+      </div>
       <figure className="demo-before">
-        <figcaption>Before: what the chat gave you</figcaption>
+        <figcaption>
+          <span className="tag">Before</span> what the chat gave you
+        </figcaption>
         <pre aria-label="ASCII diagram">{GOLDEN}</pre>
       </figure>
+      <div className="demo-divider" aria-hidden="true">
+        <span>
+          <Icon name="arrowDown" size={14} />
+        </span>
+      </div>
       <figure className="demo-after">
         <figcaption>
-          After: a real diagram
-          <Segmented
-            label="Demo style"
-            value={style}
-            onChange={setStyle}
-            options={[
-              { value: 'clean', label: 'Clean' },
-              { value: 'sketch', label: 'Sketch' },
-            ]}
-          />
+          <span className="tag tag--accent">After</span> a real diagram
         </figcaption>
         <div
           className="demo-svg"
@@ -71,15 +87,20 @@ function Gallery() {
   }, [pageTheme]);
   return (
     <section className="gallery" aria-labelledby="gallery-title">
-      <h2 id="gallery-title">Classic system designs</h2>
-      <p className="lede">Open any of these in the editor and change it.</p>
+      <div className="section-head">
+        <h2 id="gallery-title">System design examples</h2>
+        <p className="lede">Open any of these in the editor and change it.</p>
+      </div>
       <ul>
         {cards.map((c) => (
           <li key={c.id}>
             <a href={c.href} className="card">
               <div className="thumb" style={{ background: palette('clean', pageTheme).background }} dangerouslySetInnerHTML={{ __html: c.svg }} />
-              <strong>{c.title}</strong>
-              <span>{c.blurb}</span>
+              <div className="card-body">
+                <strong>{c.title}</strong>
+                <span>{c.blurb}</span>
+              </div>
+              <Icon name="arrowRight" className="card-arrow" />
             </a>
           </li>
         ))}
@@ -89,41 +110,65 @@ function Gallery() {
 }
 
 function Landing() {
+  const split = APP_TAGLINE.indexOf('. ');
   return (
     <>
       <Header current="home" />
       <main className="landing">
         <section className="hero">
-          <h1>{APP_TAGLINE}</h1>
+          <div className="hero-grid" aria-hidden="true" />
+          <p className="eyebrow">
+            <span className="eyebrow-dot" aria-hidden="true" />
+            For ChatGPT, Claude and Gemini output
+          </p>
+          <h1>
+            {split > 0 ? (
+              <>
+                {APP_TAGLINE.slice(0, split + 1)} <span className="hero-accent">{APP_TAGLINE.slice(split + 2)}</span>
+              </>
+            ) : (
+              APP_TAGLINE
+            )}
+          </h1>
           <p className="lede">
-            ChatGPT, Claude and Gemini sketch system designs as ASCII art. Paste it here and get a clean, editable diagram you can drop into
+            Ask ChatGPT, Claude or Gemini for a system design and you often get ASCII art back. Paste it here to get a diagram you can put in
             docs and slides, or keep editing in Excalidraw, draw.io or Mermaid.
           </p>
           <div className="cta">
-            <a className="button primary" href="/app/">
+            <a className="button primary large" href="/app/">
               Open the editor
+              <Icon name="arrowRight" />
             </a>
-            <a className="button" href="/guide/">
+            <a className="button large" href="/guide/">
               How to prompt for it
             </a>
           </div>
         </section>
         <Demo />
         <section className="features" aria-label="Features">
-          <div>
-            <h3>Reads what LLMs actually write</h3>
+          <div className="feature">
+            <span className="feature-icon">
+              <Icon name="terminal" size={18} />
+            </span>
+            <h3>Handles messy ASCII</h3>
             <p>
               <code>[Brackets]</code>, Unicode and <code>+--+</code> boxes, junctions, dashed lines, <code>(labels)</code> on arrows, trees and
               slightly misaligned columns.
             </p>
           </div>
-          <div>
-            <h3>Exports that stay editable</h3>
+          <div className="feature">
+            <span className="feature-icon">
+              <Icon name="layers" size={18} />
+            </span>
+            <h3>Editable exports</h3>
             <p>SVG and PNG, plus Excalidraw, draw.io and Mermaid files that open in those tools as real shapes and arrows.</p>
           </div>
-          <div>
-            <h3>Private by design</h3>
-            <p>Everything runs in your browser. Share links carry the diagram in the URL itself; nothing is uploaded.</p>
+          <div className="feature">
+            <span className="feature-icon">
+              <Icon name="lock" size={18} />
+            </span>
+            <h3>Nothing is uploaded</h3>
+            <p>The conversion runs in your browser. A share link keeps the diagram in the part of the URL after the #, which browsers don't send to the server.</p>
           </div>
         </section>
         <Gallery />

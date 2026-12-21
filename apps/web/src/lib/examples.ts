@@ -2,7 +2,7 @@
 const inputs = import.meta.glob('../../../../fixtures/*/input.txt', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 
 const GALLERY: { fixture: string; title: string; blurb: string }[] = [
-  { fixture: '01-golden-websocket', title: 'WebSocket gateway', blurb: 'Persistent connections, pub/sub fan-back' },
+  { fixture: '01-golden-websocket', title: 'WebSocket gateway', blurb: 'Persistent connections, with pub/sub back to the gateway' },
   { fixture: '15-claude-chat-app', title: 'Chat app', blurb: 'Gateway, queue, push and storage' },
   { fixture: '14-chatgpt-url-shortener', title: 'URL shortener', blurb: 'Cache-aside with an ID generator' },
   { fixture: '16-gemini-news-feed', title: 'News feed', blurb: 'Fan-out on write into a feed cache' },

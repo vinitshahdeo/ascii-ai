@@ -4,6 +4,7 @@ import { toExcalidrawElements } from '@ascii-ai/core';
 import { Editor } from '../components/Editor';
 import { ExportMenu } from '../components/ExportMenu';
 import { Header } from '../components/Header';
+import { Icon } from '../components/Icon';
 import { Preview } from '../components/Preview';
 import { Segmented } from '../components/Segmented';
 import { ToastProvider, useToast } from '../components/Toast';
@@ -88,6 +89,7 @@ function App() {
   };
 
   const bg = palette(options.style, options.theme).background;
+  const lineCount = ascii ? ascii.split('\n').length : 0;
 
   return (
     <>
@@ -96,6 +98,7 @@ function App() {
         <div className="toolbar" role="toolbar" aria-label="Diagram options">
           <label className="select">
             <span className="sr-only">Load an example</span>
+            <Icon name="file" size={14} className="select-icon" />
             <select
               value=""
               onChange={(e) => {
@@ -115,6 +118,7 @@ function App() {
               ))}
             </select>
           </label>
+          <span className="toolbar-divider" aria-hidden="true" />
           <Segmented
             label="Style"
             value={options.style}
@@ -133,6 +137,7 @@ function App() {
               { value: 'dark', label: 'Dark' },
             ]}
           />
+          <span className="toolbar-divider" aria-hidden="true" />
           <Segmented
             label="Layout"
             value={options.layout}
@@ -152,26 +157,38 @@ function App() {
               { value: 'TB', label: '↓', title: 'Top to bottom', ariaLabel: 'Top to bottom' },
             ]}
           />
+          <span className="toolbar-divider" aria-hidden="true" />
           <label className="toggle" title="Semantic shapes and icons (database → cylinder, Redis → cache icon…)">
-            <input type="checkbox" checked={options.icons} onChange={(e) => set('icons', e.target.checked)} data-testid="icons-toggle" />
+            <input
+              type="checkbox"
+              role="switch"
+              className="switch"
+              checked={options.icons}
+              onChange={(e) => set('icons', e.target.checked)}
+              data-testid="icons-toggle"
+            />
             Icons
           </label>
           <span className="spacer" />
           <button
             type="button"
+            className="ghost"
             onClick={async () => {
               await copyText(shareUrl(ascii, options));
               toast('Share link copied. The diagram lives in the link itself.');
             }}
           >
+            <Icon name="link" size={15} />
             Share
           </button>
           {canvas ? (
             <button type="button" onClick={() => setCanvas(null)} data-testid="back-to-preview">
+              <Icon name="arrowLeft" size={15} />
               Back to preview
             </button>
           ) : (
             <button type="button" onClick={openCanvas} disabled={!state || !state.result.ir.nodes.length} data-testid="edit-canvas">
+              <Icon name="pencil" size={15} />
               Edit on canvas
             </button>
           )}
@@ -179,13 +196,29 @@ function App() {
         </div>
         <div className="split">
           <section className="pane editor-pane" aria-label="ASCII input">
+            <div className="pane-header">
+              <span className="pane-title">
+                <Icon name="terminal" size={14} />
+                ASCII
+              </span>
+              <span className="pane-meta">
+                {lineCount} {lineCount === 1 ? 'line' : 'lines'} · paste or drop a .txt file
+              </span>
+            </div>
             <Editor value={ascii} onChange={setAscii} diagnostics={state?.result.diagnostics ?? []} label="ASCII diagram input" />
           </section>
           <section className="pane preview-pane" aria-label={canvas ? 'Canvas editor' : 'Diagram preview'}>
             {canvas ? (
               <div className="canvas-wrap">
+                <div className="pane-header">
+                  <span className="pane-title">
+                    <Icon name="pencil" size={14} />
+                    Canvas
+                  </span>
+                </div>
                 <div className="banner" role="note">
-                  Editing a copy on the canvas. Changes to the text won’t update it; use “Back to preview” to start again from the text.
+                  <Icon name="info" size={14} />
+                  <span>Editing a copy on the canvas. Changes to the text won’t update it; use “Back to preview” to start again from the text.</span>
                 </div>
                 <Suspense fallback={<div className="preview-empty">Loading the canvas editor…</div>}>
                   <CanvasEditor elements={canvas.elements} theme={options.theme} />

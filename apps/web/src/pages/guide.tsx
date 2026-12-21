@@ -2,6 +2,7 @@ import { StrictMode, useMemo } from 'react';
 import { createRoot } from 'react-dom/client';
 import { convertSync, palette } from '@ascii-ai/core';
 import { Footer, Header } from '../components/Header';
+import { Icon } from '../components/Icon';
 import { ToastProvider, useToast } from '../components/Toast';
 import { copyText } from '../lib/exports';
 import { usePageTheme } from '../lib/pageTheme';
@@ -73,13 +74,26 @@ const SECTIONS: { id: string; title: string; body: string; ascii: string }[] = [
   },
 ];
 
+const TOC = [
+  { id: 'prompt', title: 'Add this to your prompt' },
+  ...SECTIONS.map(({ id, title }) => ({ id, title })),
+  { id: 'exports', title: 'Exports' },
+  { id: 'not-supported', title: 'Not supported yet' },
+];
+
 function Example({ ascii, title }: { ascii: string; title: string }) {
   const [theme] = usePageTheme();
   const svg = useMemo(() => convertSync(ascii, { theme, semantic: true, icons: true, title }).svg, [ascii, theme, title]);
   return (
     <div className="guide-example">
-      <pre>{ascii}</pre>
-      <div className="guide-svg" style={{ background: palette('clean', theme).background }} dangerouslySetInnerHTML={{ __html: svg }} />
+      <div className="panel">
+        <div className="panel-label">ASCII</div>
+        <pre>{ascii}</pre>
+      </div>
+      <div className="panel">
+        <div className="panel-label">Result</div>
+        <div className="guide-svg" style={{ background: palette('clean', theme).background }} dangerouslySetInnerHTML={{ __html: svg }} />
+      </div>
     </div>
   );
 }
@@ -89,24 +103,47 @@ function Guide() {
   return (
     <>
       <Header current="guide" />
-      <main className="guide">
-        <h1>Guide</h1>
-        <p className="lede">What the converter understands, and how to ask your AI for diagrams it reads perfectly.</p>
+      <div className="guide">
+        <nav className="toc" aria-label="On this page">
+          <p className="toc-title">On this page</p>
+          <ul>
+            {TOC.map((t) => (
+              <li key={t.id}>
+                <a href={`#${t.id}`}>{t.title}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      <main className="guide-content">
+        <header className="guide-head">
+          <p className="eyebrow">
+            <Icon name="book" size={13} />
+            Documentation
+          </p>
+          <h1>Guide</h1>
+          <p className="lede">What the converter understands, and how to ask your AI for diagrams it reads perfectly.</p>
+        </header>
 
         <section id="prompt" aria-labelledby="prompt-title" className="prompt-box">
           <h2 id="prompt-title">Add this to your prompt</h2>
           <p>Paste it into ChatGPT, Claude or Gemini (or your custom instructions) before asking for an architecture diagram.</p>
-          <pre data-testid="prompt-snippet">{PROMPT_SNIPPET}</pre>
-          <button
-            type="button"
-            className="primary"
-            onClick={async () => {
-              await copyText(PROMPT_SNIPPET);
-              toast('Prompt copied');
-            }}
-          >
-            Copy prompt
-          </button>
+          <div className="code-block">
+            <div className="code-block-bar">
+              <span>prompt.txt</span>
+              <button
+                type="button"
+                className="primary small"
+                onClick={async () => {
+                  await copyText(PROMPT_SNIPPET);
+                  toast('Prompt copied');
+                }}
+              >
+                <Icon name="copy" size={14} />
+                Copy prompt
+              </button>
+            </div>
+            <pre data-testid="prompt-snippet">{PROMPT_SNIPPET}</pre>
+          </div>
         </section>
 
         {SECTIONS.map((s) => (
@@ -119,7 +156,7 @@ function Guide() {
 
         <section id="exports" aria-labelledby="exports-title">
           <h2 id="exports-title">Exports</h2>
-          <ul>
+          <ul className="export-list">
             <li>
               <strong>SVG and PNG</strong> (1×, 2× or 4×, optionally transparent), downloaded or copied to the clipboard.
             </li>
@@ -151,6 +188,7 @@ function Guide() {
           </p>
         </section>
       </main>
+      </div>
       <Footer />
     </>
   );

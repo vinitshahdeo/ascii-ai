@@ -1,3 +1,4 @@
+import { Icon } from './Icon';
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from 'react';
 
 type Toast = { id: number; text: string; kind: 'ok' | 'error' };
@@ -17,6 +18,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       <div className="toasts" role="status" aria-live="polite">
         {toasts.map((t) => (
           <div key={t.id} className={`toast toast-${t.kind}`}>
+            <Icon name={t.kind === 'error' ? 'alert' : 'check'} size={15} />
             {t.text}
           </div>
         ))}
