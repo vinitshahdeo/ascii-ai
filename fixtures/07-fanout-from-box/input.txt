@@ -1,6 +1,12 @@
-          ┌────────────┐
-          │   Router   │
-          └─────┬──────┘
-       ┌────────┼────────┐
-       ▼        ▼        ▼
-   [Orders] [Payments] [Users]
+                  [Client]
+                      │ HTTPS
+                      ▼
+               ┌─────────────┐
+               │ API Gateway │
+               └──────┬──────┘
+       ┌──────────────┼───────────────┐
+       ▼              ▼               ▼
+[User Service] [Order Service] [Payment Service]
+       │              │               │
+       ▼              ▼               ▼
+  [Users DB]     [Orders DB]    [Payments DB]

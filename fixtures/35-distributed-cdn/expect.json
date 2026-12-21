@@ -1,5 +1,5 @@
 {
-  "description": "Distributed CDN: fan-out to regional edge caches, then a left-aligned fan-in (├──┴──┘) to the origin shield.",
+  "description": "Distributed CDN: users resolve through DNS, then fan out to regional edge caches, with a left-aligned fan-in (├──┴──┘) to the origin shield.",
   "source": "synthetic",
   "nodes": [
     "Users",
@@ -12,12 +12,12 @@
     "S3 Bucket"
   ],
   "edges": [
-    "Users -> Geo DNS",
-    "Geo DNS -> Edge Cache US",
-    "Geo DNS -> Edge Cache EU",
-    "Geo DNS -> Edge Cache APAC",
+    "Users -> Geo DNS : resolve nearest edge",
+    "Users -> Edge Cache US",
     "Edge Cache US -> Origin Shield",
+    "Users -> Edge Cache EU",
     "Edge Cache EU -> Origin Shield",
+    "Users -> Edge Cache APAC",
     "Edge Cache APAC -> Origin Shield",
     "Origin Shield -> Origin Server : miss",
     "Origin Server -> S3 Bucket"

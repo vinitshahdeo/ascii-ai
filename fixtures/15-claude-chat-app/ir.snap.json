@@ -25,35 +25,59 @@
       "kind": "gateway"
     },
     {
-      "id": "push-service",
-      "label": "Push Service",
+      "id": "session-store-redis",
+      "label": "Session Store\n(Redis)",
       "shape": "rect",
       "span": {
-        "row": 5,
+        "row": 0,
+        "col": 62,
+        "width": 19,
+        "height": 4
+      },
+      "kind": "cache"
+    },
+    {
+      "id": "push-queue",
+      "label": "Push Queue",
+      "shape": "rect",
+      "span": {
+        "row": 6,
         "col": 0,
         "width": 16,
+        "height": 3
+      },
+      "kind": "queue"
+    },
+    {
+      "id": "chat-service",
+      "label": "Chat Service",
+      "shape": "rect",
+      "span": {
+        "row": 6,
+        "col": 28,
+        "width": 19,
         "height": 3
       },
       "kind": "service"
     },
     {
-      "id": "message-queue",
-      "label": "Message Queue",
+      "id": "push-service-apns-fcm",
+      "label": "Push Service\n(APNs / FCM)",
       "shape": "rect",
       "span": {
-        "row": 5,
-        "col": 28,
-        "width": 19,
-        "height": 3
+        "row": 11,
+        "col": 0,
+        "width": 16,
+        "height": 4
       },
-      "kind": "queue"
+      "kind": "service"
     },
     {
       "id": "messages-db-cassandra",
       "label": "Messages DB\n(Cassandra)",
       "shape": "rect",
       "span": {
-        "row": 10,
+        "row": 11,
         "col": 28,
         "width": 19,
         "height": 4
@@ -98,62 +122,186 @@
     {
       "id": "e2",
       "from": "chat-gateway",
-      "to": "message-queue",
-      "label": "publish",
+      "to": "session-store-redis",
+      "label": "register",
       "arrowStart": false,
       "arrowEnd": true,
       "style": "solid",
       "path": [
-        { "row": 3, "col": 37 },
-        { "row": 4, "col": 37 }
+        { "row": 1, "col": 47 },
+        { "row": 1, "col": 48 },
+        { "row": 1, "col": 49 },
+        { "row": 1, "col": 50 },
+        { "row": 1, "col": 51 },
+        { "row": 1, "col": 52 },
+        { "row": 1, "col": 53 },
+        { "row": 1, "col": 54 },
+        { "row": 1, "col": 55 },
+        { "row": 1, "col": 56 },
+        { "row": 1, "col": 57 },
+        { "row": 1, "col": 58 },
+        { "row": 1, "col": 59 },
+        { "row": 1, "col": 60 },
+        { "row": 1, "col": 61 }
       ],
       "labelSpan": {
-        "row": 3,
-        "col": 39,
-        "width": 7,
+        "row": 0,
+        "col": 50,
+        "width": 8,
         "height": 1
       }
     },
     {
       "id": "e3",
-      "from": "message-queue",
-      "to": "push-service",
-      "label": "consume",
+      "from": "chat-gateway",
+      "to": "chat-service",
+      "label": "send",
       "arrowStart": false,
       "arrowEnd": true,
       "style": "solid",
       "path": [
-        { "row": 6, "col": 27 },
-        { "row": 6, "col": 26 },
-        { "row": 6, "col": 25 },
-        { "row": 6, "col": 24 },
-        { "row": 6, "col": 23 },
-        { "row": 6, "col": 22 },
-        { "row": 6, "col": 21 },
-        { "row": 6, "col": 20 },
-        { "row": 6, "col": 19 },
-        { "row": 6, "col": 18 },
-        { "row": 6, "col": 17 },
-        { "row": 6, "col": 16 }
+        { "row": 3, "col": 32 },
+        { "row": 4, "col": 32 },
+        { "row": 5, "col": 32 }
+      ],
+      "labelSpan": {
+        "row": 4,
+        "col": 27,
+        "width": 4,
+        "height": 1
+      }
+    },
+    {
+      "id": "e4",
+      "from": "chat-service",
+      "to": "chat-gateway",
+      "label": "deliver",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 5, "col": 42 },
+        { "row": 4, "col": 42 },
+        { "row": 3, "col": 42 }
+      ],
+      "labelSpan": {
+        "row": 4,
+        "col": 44,
+        "width": 7,
+        "height": 1
+      }
+    },
+    {
+      "id": "e5",
+      "from": "chat-service",
+      "to": "session-store-redis",
+      "label": "find gateway",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 7, "col": 47 },
+        { "row": 7, "col": 48 },
+        { "row": 7, "col": 49 },
+        { "row": 7, "col": 50 },
+        { "row": 7, "col": 51 },
+        { "row": 7, "col": 52 },
+        { "row": 7, "col": 53 },
+        { "row": 7, "col": 54 },
+        { "row": 7, "col": 55 },
+        { "row": 7, "col": 56 },
+        { "row": 7, "col": 57 },
+        { "row": 7, "col": 58 },
+        { "row": 7, "col": 59 },
+        { "row": 7, "col": 60 },
+        { "row": 7, "col": 61 },
+        { "row": 7, "col": 62 },
+        { "row": 7, "col": 63 },
+        { "row": 7, "col": 64 },
+        { "row": 7, "col": 65 },
+        { "row": 7, "col": 66 },
+        { "row": 7, "col": 67 },
+        { "row": 7, "col": 68 },
+        { "row": 7, "col": 69 },
+        { "row": 7, "col": 70 },
+        { "row": 7, "col": 71 },
+        { "row": 6, "col": 71 },
+        { "row": 5, "col": 71 },
+        { "row": 4, "col": 71 }
       ],
       "labelSpan": {
         "row": 5,
+        "col": 73,
+        "width": 12,
+        "height": 1
+      }
+    },
+    {
+      "id": "e6",
+      "from": "chat-service",
+      "to": "push-queue",
+      "label": "offline",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 7, "col": 27 },
+        { "row": 7, "col": 26 },
+        { "row": 7, "col": 25 },
+        { "row": 7, "col": 24 },
+        { "row": 7, "col": 23 },
+        { "row": 7, "col": 22 },
+        { "row": 7, "col": 21 },
+        { "row": 7, "col": 20 },
+        { "row": 7, "col": 19 },
+        { "row": 7, "col": 18 },
+        { "row": 7, "col": 17 },
+        { "row": 7, "col": 16 }
+      ],
+      "labelSpan": {
+        "row": 6,
         "col": 18,
         "width": 7,
         "height": 1
       }
     },
     {
-      "id": "e4",
-      "from": "message-queue",
-      "to": "messages-db-cassandra",
+      "id": "e7",
+      "from": "push-queue",
+      "to": "push-service-apns-fcm",
+      "label": "consume",
       "arrowStart": false,
       "arrowEnd": true,
       "style": "solid",
       "path": [
-        { "row": 8, "col": 37 },
-        { "row": 9, "col": 37 }
-      ]
+        { "row": 9, "col": 7 },
+        { "row": 10, "col": 7 }
+      ],
+      "labelSpan": {
+        "row": 9,
+        "col": 9,
+        "width": 7,
+        "height": 1
+      }
+    },
+    {
+      "id": "e8",
+      "from": "chat-service",
+      "to": "messages-db-cassandra",
+      "label": "persist",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 9, "col": 37 },
+        { "row": 10, "col": 37 }
+      ],
+      "labelSpan": {
+        "row": 9,
+        "col": 39,
+        "width": 7,
+        "height": 1
+      }
     }
   ],
   "groups": [],
@@ -163,7 +311,7 @@
   "meta": {
     "source": "parser",
     "layoutHint": "flow",
-    "gridWidth": 47,
-    "gridHeight": 14
+    "gridWidth": 85,
+    "gridHeight": 15
   }
 }

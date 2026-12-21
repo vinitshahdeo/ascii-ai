@@ -1,9 +1,10 @@
 {
-  "description": "Groups nested two deep, titles in the top border, an edge leaving a group.",
+  "description": "Groups nested two deep, titles in the top border, an edge crossing a group border to a node outside it.",
   "source": "synthetic",
   "nodes": [
-    "Web Server",
+    "ALB",
     "App Server",
+    "RDS Postgres",
     "S3"
   ],
   "groups": {
@@ -11,12 +12,14 @@
       "S3"
     ],
     "VPC": [
-      "Web Server",
-      "App Server"
+      "ALB",
+      "App Server",
+      "RDS Postgres"
     ]
   },
   "edges": [
-    "Web Server -> App Server",
-    "VPC -> S3"
+    "ALB -> App Server",
+    "App Server -> RDS Postgres",
+    "App Server -> S3"
   ]
 }

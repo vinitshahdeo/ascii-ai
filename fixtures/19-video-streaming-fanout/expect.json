@@ -1,21 +1,32 @@
 {
-  "description": "Fan-out through an ASCII +----+----+ bus.",
+  "description": "Fan-out and fan-in through ASCII +----+----+ buses, and a + corner.",
   "source": "synthetic (ChatGPT-style)",
   "nodes": [
-    "Uploader",
+    "Creator",
     "Upload Service",
-    "Transcoder Queue",
+    "Raw Videos (S3)",
+    "Transcode Queue",
     "Transcoding Workers",
-    "S3 1080p",
-    "S3 720p",
-    "S3 480p"
+    "HLS 1080p",
+    "HLS 720p",
+    "HLS 480p",
+    "Video Segments (S3)",
+    "CDN",
+    "Viewers"
   ],
   "edges": [
-    "Uploader -> Upload Service",
-    "Upload Service -> Transcoder Queue",
-    "Transcoder Queue -> Transcoding Workers",
-    "Transcoding Workers -> S3 1080p",
-    "Transcoding Workers -> S3 720p",
-    "Transcoding Workers -> S3 480p"
+    "Creator -> Upload Service : upload",
+    "Upload Service -> Raw Videos (S3)",
+    "Raw Videos (S3) -> Transcode Queue : object created",
+    "Raw Videos (S3) -> Transcoding Workers : source file",
+    "Transcode Queue -> Transcoding Workers : job",
+    "Transcoding Workers -> HLS 1080p",
+    "HLS 1080p -> Video Segments (S3)",
+    "Transcoding Workers -> HLS 720p",
+    "HLS 720p -> Video Segments (S3)",
+    "Transcoding Workers -> HLS 480p",
+    "HLS 480p -> Video Segments (S3)",
+    "Video Segments (S3) -> CDN : cache fill",
+    "CDN -> Viewers : stream"
   ]
 }

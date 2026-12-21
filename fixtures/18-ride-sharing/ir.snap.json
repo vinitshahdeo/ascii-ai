@@ -7,7 +7,7 @@
       "span": {
         "row": 0,
         "col": 0,
-        "width": 14,
+        "width": 16,
         "height": 3
       }
     },
@@ -17,7 +17,43 @@
       "shape": "rect",
       "span": {
         "row": 0,
-        "col": 27,
+        "col": 31,
+        "width": 20,
+        "height": 3
+      },
+      "kind": "service"
+    },
+    {
+      "id": "geo-index-redis",
+      "label": "Geo Index\n(Redis)",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 63,
+        "width": 15,
+        "height": 4
+      },
+      "kind": "cache"
+    },
+    {
+      "id": "push-service",
+      "label": "Push Service",
+      "shape": "rect",
+      "span": {
+        "row": 6,
+        "col": 0,
+        "width": 16,
+        "height": 3
+      },
+      "kind": "service"
+    },
+    {
+      "id": "matching-service",
+      "label": "Matching Service",
+      "shape": "rect",
+      "span": {
+        "row": 6,
+        "col": 31,
         "width": 20,
         "height": 3
       },
@@ -28,19 +64,19 @@
       "label": "Rider App",
       "shape": "rect",
       "span": {
-        "row": 5,
+        "row": 11,
         "col": 0,
-        "width": 14,
+        "width": 16,
         "height": 3
       }
     },
     {
-      "id": "matching-service",
-      "label": "Matching Service",
+      "id": "trip-service",
+      "label": "Trip Service",
       "shape": "rect",
       "span": {
-        "row": 5,
-        "col": 27,
+        "row": 11,
+        "col": 31,
         "width": 20,
         "height": 3
       },
@@ -51,9 +87,9 @@
       "label": "Trips DB",
       "shape": "rect",
       "span": {
-        "row": 10,
-        "col": 27,
-        "width": 20,
+        "row": 11,
+        "col": 63,
+        "width": 15,
         "height": 3
       },
       "kind": "database"
@@ -64,13 +100,11 @@
       "id": "e1",
       "from": "driver-app",
       "to": "location-service",
-      "label": "location",
+      "label": "GPS updates",
       "arrowStart": false,
       "arrowEnd": true,
       "style": "solid",
       "path": [
-        { "row": 1, "col": 14 },
-        { "row": 1, "col": 15 },
         { "row": 1, "col": 16 },
         { "row": 1, "col": 17 },
         { "row": 1, "col": 18 },
@@ -81,75 +115,219 @@
         { "row": 1, "col": 23 },
         { "row": 1, "col": 24 },
         { "row": 1, "col": 25 },
-        { "row": 1, "col": 26 }
+        { "row": 1, "col": 26 },
+        { "row": 1, "col": 27 },
+        { "row": 1, "col": 28 },
+        { "row": 1, "col": 29 },
+        { "row": 1, "col": 30 }
       ],
       "labelSpan": {
         "row": 0,
-        "col": 16,
-        "width": 8,
+        "col": 18,
+        "width": 11,
         "height": 1
       }
     },
     {
       "id": "e2",
       "from": "location-service",
-      "to": "matching-service",
-      "label": "nearby drivers",
+      "to": "geo-index-redis",
+      "label": "store",
       "arrowStart": false,
       "arrowEnd": true,
       "style": "solid",
       "path": [
-        { "row": 3, "col": 36 },
-        { "row": 4, "col": 36 }
+        { "row": 1, "col": 51 },
+        { "row": 1, "col": 52 },
+        { "row": 1, "col": 53 },
+        { "row": 1, "col": 54 },
+        { "row": 1, "col": 55 },
+        { "row": 1, "col": 56 },
+        { "row": 1, "col": 57 },
+        { "row": 1, "col": 58 },
+        { "row": 1, "col": 59 },
+        { "row": 1, "col": 60 },
+        { "row": 1, "col": 61 },
+        { "row": 1, "col": 62 }
       ],
       "labelSpan": {
-        "row": 3,
-        "col": 38,
-        "width": 14,
+        "row": 0,
+        "col": 53,
+        "width": 5,
         "height": 1
       }
     },
     {
       "id": "e3",
-      "from": "rider-app",
-      "to": "matching-service",
-      "label": "request",
+      "from": "push-service",
+      "to": "driver-app",
+      "label": "ride offer",
       "arrowStart": false,
       "arrowEnd": true,
       "style": "solid",
       "path": [
-        { "row": 6, "col": 14 },
-        { "row": 6, "col": 15 },
-        { "row": 6, "col": 16 },
-        { "row": 6, "col": 17 },
-        { "row": 6, "col": 18 },
-        { "row": 6, "col": 19 },
-        { "row": 6, "col": 20 },
-        { "row": 6, "col": 21 },
-        { "row": 6, "col": 22 },
-        { "row": 6, "col": 23 },
-        { "row": 6, "col": 24 },
-        { "row": 6, "col": 25 },
-        { "row": 6, "col": 26 }
+        { "row": 5, "col": 7 },
+        { "row": 4, "col": 7 },
+        { "row": 3, "col": 7 }
       ],
       "labelSpan": {
-        "row": 5,
-        "col": 16,
-        "width": 7,
+        "row": 4,
+        "col": 9,
+        "width": 10,
         "height": 1
       }
     },
     {
       "id": "e4",
       "from": "matching-service",
-      "to": "trips-db",
+      "to": "geo-index-redis",
+      "label": "nearby drivers",
       "arrowStart": false,
       "arrowEnd": true,
       "style": "solid",
       "path": [
-        { "row": 8, "col": 36 },
-        { "row": 9, "col": 36 }
-      ]
+        { "row": 7, "col": 51 },
+        { "row": 7, "col": 52 },
+        { "row": 7, "col": 53 },
+        { "row": 7, "col": 54 },
+        { "row": 7, "col": 55 },
+        { "row": 7, "col": 56 },
+        { "row": 7, "col": 57 },
+        { "row": 7, "col": 58 },
+        { "row": 7, "col": 59 },
+        { "row": 7, "col": 60 },
+        { "row": 7, "col": 61 },
+        { "row": 7, "col": 62 },
+        { "row": 7, "col": 63 },
+        { "row": 7, "col": 64 },
+        { "row": 7, "col": 65 },
+        { "row": 7, "col": 66 },
+        { "row": 7, "col": 67 },
+        { "row": 7, "col": 68 },
+        { "row": 7, "col": 69 },
+        { "row": 7, "col": 70 },
+        { "row": 6, "col": 70 },
+        { "row": 5, "col": 70 },
+        { "row": 4, "col": 70 }
+      ],
+      "labelSpan": {
+        "row": 5,
+        "col": 72,
+        "width": 14,
+        "height": 1
+      }
+    },
+    {
+      "id": "e5",
+      "from": "matching-service",
+      "to": "push-service",
+      "label": "notify",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 7, "col": 30 },
+        { "row": 7, "col": 29 },
+        { "row": 7, "col": 28 },
+        { "row": 7, "col": 27 },
+        { "row": 7, "col": 26 },
+        { "row": 7, "col": 25 },
+        { "row": 7, "col": 24 },
+        { "row": 7, "col": 23 },
+        { "row": 7, "col": 22 },
+        { "row": 7, "col": 21 },
+        { "row": 7, "col": 20 },
+        { "row": 7, "col": 19 },
+        { "row": 7, "col": 18 },
+        { "row": 7, "col": 17 },
+        { "row": 7, "col": 16 }
+      ],
+      "labelSpan": {
+        "row": 6,
+        "col": 18,
+        "width": 6,
+        "height": 1
+      }
+    },
+    {
+      "id": "e6",
+      "from": "trip-service",
+      "to": "matching-service",
+      "label": "find driver",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 10, "col": 40 },
+        { "row": 9, "col": 40 }
+      ],
+      "labelSpan": {
+        "row": 10,
+        "col": 42,
+        "width": 11,
+        "height": 1
+      }
+    },
+    {
+      "id": "e7",
+      "from": "rider-app",
+      "to": "trip-service",
+      "label": "request ride",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 12, "col": 16 },
+        { "row": 12, "col": 17 },
+        { "row": 12, "col": 18 },
+        { "row": 12, "col": 19 },
+        { "row": 12, "col": 20 },
+        { "row": 12, "col": 21 },
+        { "row": 12, "col": 22 },
+        { "row": 12, "col": 23 },
+        { "row": 12, "col": 24 },
+        { "row": 12, "col": 25 },
+        { "row": 12, "col": 26 },
+        { "row": 12, "col": 27 },
+        { "row": 12, "col": 28 },
+        { "row": 12, "col": 29 },
+        { "row": 12, "col": 30 }
+      ],
+      "labelSpan": {
+        "row": 11,
+        "col": 18,
+        "width": 12,
+        "height": 1
+      }
+    },
+    {
+      "id": "e8",
+      "from": "trip-service",
+      "to": "trips-db",
+      "label": "save trip",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 12, "col": 51 },
+        { "row": 12, "col": 52 },
+        { "row": 12, "col": 53 },
+        { "row": 12, "col": 54 },
+        { "row": 12, "col": 55 },
+        { "row": 12, "col": 56 },
+        { "row": 12, "col": 57 },
+        { "row": 12, "col": 58 },
+        { "row": 12, "col": 59 },
+        { "row": 12, "col": 60 },
+        { "row": 12, "col": 61 },
+        { "row": 12, "col": 62 }
+      ],
+      "labelSpan": {
+        "row": 11,
+        "col": 53,
+        "width": 9,
+        "height": 1
+      }
     }
   ],
   "groups": [],
@@ -159,7 +337,7 @@
   "meta": {
     "source": "parser",
     "layoutHint": "flow",
-    "gridWidth": 52,
-    "gridHeight": 13
+    "gridWidth": 86,
+    "gridHeight": 14
   }
 }

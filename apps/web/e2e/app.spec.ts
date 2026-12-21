@@ -214,7 +214,7 @@ test.describe('site', () => {
     await expect(page.getByTestId('landing-demo').locator('g.node')).toHaveCount(4);
     await expect(page.locator('.gallery .card')).toHaveCount(12);
     await page.locator('.gallery .card', { hasText: 'Chat app' }).click();
-    await expect(page.getByTestId('stats')).toContainText('5 nodes · 4 edges');
+    await expect(page.getByTestId('stats')).toContainText('7 nodes · 8 edges');
   });
 
   test('guide offers a copyable prompt snippet', async ({ page }) => {

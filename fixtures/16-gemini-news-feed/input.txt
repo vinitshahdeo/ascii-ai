@@ -1,10 +1,13 @@
-[User] --> [Load Balancer] --> [Feed Service]
+[User] --> [Load Balancer] --(read feed)--> [Feed Service] --(post IDs)--> [Feed Cache (Redis)]
+                  |                               |                                 ^
+                  | (create post)                 | (load posts)                    |
+                  v                               v                                 |
+           [Post Service] -------(save)-----> [Posts DB]                            |
+                  |                                                                 |
+                  | (post created)                                                  |
+                  v                                                                 |
+               [Kafka] -----> [Fanout Workers] --------(add post ID)----------------+
                                      |
+                                     | (get followers)
                                      v
-                              [Feed Cache (Redis)]
-                                     ^
-                                     |
-[Post Service] --> [Fanout Workers] -+
-       |
-       v
-  [Posts DB]
+                              [Social Graph DB]

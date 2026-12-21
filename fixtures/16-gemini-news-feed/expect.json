@@ -7,15 +7,21 @@
     "Feed Service",
     "Feed Cache (Redis)",
     "Post Service",
+    "Posts DB",
+    "Kafka",
     "Fanout Workers",
-    "Posts DB"
+    "Social Graph DB"
   ],
   "edges": [
     "User -> Load Balancer",
-    "Load Balancer -> Feed Service",
-    "Feed Service -> Feed Cache (Redis)",
-    "Post Service -> Fanout Workers",
-    "Fanout Workers -> Feed Cache (Redis)",
-    "Post Service -> Posts DB"
+    "Load Balancer -> Feed Service : read feed",
+    "Feed Service -> Feed Cache (Redis) : post IDs",
+    "Feed Service -> Posts DB : load posts",
+    "Load Balancer -> Post Service : create post",
+    "Post Service -> Posts DB : save",
+    "Post Service -> Kafka : post created",
+    "Kafka -> Fanout Workers",
+    "Fanout Workers -> Social Graph DB : get followers",
+    "Fanout Workers -> Feed Cache (Redis) : add post ID"
   ]
 }

@@ -1,13 +1,13 @@
 {
   "nodes": [
     {
-      "id": "uploader",
-      "label": "Uploader",
+      "id": "creator",
+      "label": "Creator",
       "shape": "rect",
       "span": {
         "row": 0,
         "col": 0,
-        "width": 10,
+        "width": 9,
         "height": 1
       }
     },
@@ -17,20 +17,32 @@
       "shape": "rect",
       "span": {
         "row": 0,
-        "col": 16,
+        "col": 24,
         "width": 16,
         "height": 1
       },
       "kind": "service"
     },
     {
-      "id": "transcoder-queue",
-      "label": "Transcoder Queue",
+      "id": "raw-videos-s3",
+      "label": "Raw Videos (S3)",
       "shape": "rect",
       "span": {
         "row": 0,
-        "col": 38,
-        "width": 18,
+        "col": 45,
+        "width": 17,
+        "height": 1
+      },
+      "kind": "storage"
+    },
+    {
+      "id": "transcode-queue",
+      "label": "Transcode Queue",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 85,
+        "width": 17,
         "height": 1
       },
       "kind": "queue"
@@ -40,45 +52,77 @@
       "label": "Transcoding Workers",
       "shape": "rect",
       "span": {
-        "row": 3,
-        "col": 38,
+        "row": 4,
+        "col": 43,
         "width": 21,
         "height": 1
       },
       "kind": "worker"
     },
     {
-      "id": "s3-1080p",
-      "label": "S3 1080p",
+      "id": "hls-1080p",
+      "label": "HLS 1080p",
       "shape": "rect",
       "span": {
         "row": 8,
-        "col": 21,
+        "col": 28,
+        "width": 11,
+        "height": 1
+      }
+    },
+    {
+      "id": "hls-720p",
+      "label": "HLS 720p",
+      "shape": "rect",
+      "span": {
+        "row": 8,
+        "col": 48,
         "width": 10,
         "height": 1
-      },
-      "kind": "storage"
+      }
     },
     {
-      "id": "s3-720p",
-      "label": "S3 720p",
+      "id": "hls-480p",
+      "label": "HLS 480p",
       "shape": "rect",
       "span": {
         "row": 8,
-        "col": 41,
+        "col": 68,
+        "width": 10,
+        "height": 1
+      }
+    },
+    {
+      "id": "viewers",
+      "label": "Viewers",
+      "shape": "rect",
+      "span": {
+        "row": 13,
+        "col": 0,
         "width": 9,
         "height": 1
-      },
-      "kind": "storage"
+      }
     },
     {
-      "id": "s3-480p",
-      "label": "S3 480p",
+      "id": "cdn",
+      "label": "CDN",
       "shape": "rect",
       "span": {
-        "row": 8,
-        "col": 61,
-        "width": 9,
+        "row": 13,
+        "col": 24,
+        "width": 5,
+        "height": 1
+      },
+      "kind": "cdn"
+    },
+    {
+      "id": "video-segments-s3",
+      "label": "Video Segments (S3)",
+      "shape": "rect",
+      "span": {
+        "row": 13,
+        "col": 48,
+        "width": 21,
         "height": 1
       },
       "kind": "storage"
@@ -87,125 +131,378 @@
   "edges": [
     {
       "id": "e1",
-      "from": "uploader",
+      "from": "creator",
       "to": "upload-service",
+      "label": "upload",
       "arrowStart": false,
       "arrowEnd": true,
       "style": "solid",
       "path": [
+        { "row": 0, "col": 10 },
         { "row": 0, "col": 11 },
         { "row": 0, "col": 12 },
         { "row": 0, "col": 13 },
-        { "row": 0, "col": 14 }
-      ]
+        { "row": 0, "col": 14 },
+        { "row": 0, "col": 15 },
+        { "row": 0, "col": 16 },
+        { "row": 0, "col": 17 },
+        { "row": 0, "col": 18 },
+        { "row": 0, "col": 19 },
+        { "row": 0, "col": 20 },
+        { "row": 0, "col": 21 },
+        { "row": 0, "col": 22 }
+      ],
+      "labelSpan": {
+        "row": 0,
+        "col": 12,
+        "width": 8,
+        "height": 1
+      }
     },
     {
       "id": "e2",
       "from": "upload-service",
-      "to": "transcoder-queue",
+      "to": "raw-videos-s3",
       "arrowStart": false,
       "arrowEnd": true,
       "style": "solid",
       "path": [
-        { "row": 0, "col": 33 },
-        { "row": 0, "col": 34 },
-        { "row": 0, "col": 35 },
-        { "row": 0, "col": 36 }
+        { "row": 0, "col": 41 },
+        { "row": 0, "col": 42 },
+        { "row": 0, "col": 43 }
       ]
     },
     {
       "id": "e3",
-      "from": "transcoder-queue",
-      "to": "transcoding-workers",
+      "from": "raw-videos-s3",
+      "to": "transcode-queue",
+      "label": "object created",
       "arrowStart": false,
       "arrowEnd": true,
       "style": "solid",
       "path": [
-        { "row": 1, "col": 46 },
-        { "row": 2, "col": 46 }
-      ]
+        { "row": 0, "col": 63 },
+        { "row": 0, "col": 64 },
+        { "row": 0, "col": 65 },
+        { "row": 0, "col": 66 },
+        { "row": 0, "col": 67 },
+        { "row": 0, "col": 68 },
+        { "row": 0, "col": 69 },
+        { "row": 0, "col": 70 },
+        { "row": 0, "col": 71 },
+        { "row": 0, "col": 72 },
+        { "row": 0, "col": 73 },
+        { "row": 0, "col": 74 },
+        { "row": 0, "col": 75 },
+        { "row": 0, "col": 76 },
+        { "row": 0, "col": 77 },
+        { "row": 0, "col": 78 },
+        { "row": 0, "col": 79 },
+        { "row": 0, "col": 80 },
+        { "row": 0, "col": 81 },
+        { "row": 0, "col": 82 },
+        { "row": 0, "col": 83 }
+      ],
+      "labelSpan": {
+        "row": 0,
+        "col": 65,
+        "width": 16,
+        "height": 1
+      }
     },
     {
       "id": "e4",
-      "from": "transcoding-workers",
-      "to": "s3-1080p",
+      "from": "raw-videos-s3",
+      "to": "transcoding-workers",
+      "label": "source file",
       "arrowStart": false,
       "arrowEnd": true,
       "style": "solid",
       "path": [
-        { "row": 4, "col": 46 },
-        { "row": 5, "col": 46 },
-        { "row": 5, "col": 45 },
-        { "row": 5, "col": 44 },
-        { "row": 5, "col": 43 },
-        { "row": 5, "col": 42 },
-        { "row": 5, "col": 41 },
-        { "row": 5, "col": 40 },
-        { "row": 5, "col": 39 },
-        { "row": 5, "col": 38 },
-        { "row": 5, "col": 37 },
-        { "row": 5, "col": 36 },
-        { "row": 5, "col": 35 },
-        { "row": 5, "col": 34 },
-        { "row": 5, "col": 33 },
-        { "row": 5, "col": 32 },
-        { "row": 5, "col": 31 },
-        { "row": 5, "col": 30 },
-        { "row": 5, "col": 29 },
-        { "row": 5, "col": 28 },
-        { "row": 5, "col": 27 },
-        { "row": 5, "col": 26 },
-        { "row": 6, "col": 26 },
-        { "row": 7, "col": 26 }
-      ]
+        { "row": 1, "col": 53 },
+        { "row": 2, "col": 53 },
+        { "row": 3, "col": 53 }
+      ],
+      "labelSpan": {
+        "row": 2,
+        "col": 55,
+        "width": 13,
+        "height": 1
+      }
     },
     {
       "id": "e5",
-      "from": "transcoding-workers",
-      "to": "s3-720p",
+      "from": "transcode-queue",
+      "to": "transcoding-workers",
+      "label": "job",
       "arrowStart": false,
       "arrowEnd": true,
       "style": "solid",
       "path": [
-        { "row": 4, "col": 46 },
-        { "row": 5, "col": 46 },
-        { "row": 6, "col": 46 },
-        { "row": 7, "col": 46 }
-      ]
+        { "row": 1, "col": 93 },
+        { "row": 2, "col": 93 },
+        { "row": 3, "col": 93 },
+        { "row": 4, "col": 93 },
+        { "row": 4, "col": 92 },
+        { "row": 4, "col": 91 },
+        { "row": 4, "col": 90 },
+        { "row": 4, "col": 89 },
+        { "row": 4, "col": 88 },
+        { "row": 4, "col": 87 },
+        { "row": 4, "col": 86 },
+        { "row": 4, "col": 85 },
+        { "row": 4, "col": 84 },
+        { "row": 4, "col": 83 },
+        { "row": 4, "col": 82 },
+        { "row": 4, "col": 81 },
+        { "row": 4, "col": 80 },
+        { "row": 4, "col": 79 },
+        { "row": 4, "col": 78 },
+        { "row": 4, "col": 77 },
+        { "row": 4, "col": 76 },
+        { "row": 4, "col": 75 },
+        { "row": 4, "col": 74 },
+        { "row": 4, "col": 73 },
+        { "row": 4, "col": 72 },
+        { "row": 4, "col": 71 },
+        { "row": 4, "col": 70 },
+        { "row": 4, "col": 69 },
+        { "row": 4, "col": 68 },
+        { "row": 4, "col": 67 },
+        { "row": 4, "col": 66 },
+        { "row": 4, "col": 65 }
+      ],
+      "labelSpan": {
+        "row": 2,
+        "col": 95,
+        "width": 5,
+        "height": 1
+      }
     },
     {
       "id": "e6",
       "from": "transcoding-workers",
-      "to": "s3-480p",
+      "to": "hls-1080p",
       "arrowStart": false,
       "arrowEnd": true,
       "style": "solid",
       "path": [
-        { "row": 4, "col": 46 },
-        { "row": 5, "col": 46 },
-        { "row": 5, "col": 47 },
-        { "row": 5, "col": 48 },
-        { "row": 5, "col": 49 },
-        { "row": 5, "col": 50 },
-        { "row": 5, "col": 51 },
-        { "row": 5, "col": 52 },
         { "row": 5, "col": 53 },
-        { "row": 5, "col": 54 },
-        { "row": 5, "col": 55 },
-        { "row": 5, "col": 56 },
-        { "row": 5, "col": 57 },
-        { "row": 5, "col": 58 },
-        { "row": 5, "col": 59 },
-        { "row": 5, "col": 60 },
-        { "row": 5, "col": 61 },
-        { "row": 5, "col": 62 },
-        { "row": 5, "col": 63 },
-        { "row": 5, "col": 64 },
-        { "row": 5, "col": 65 },
-        { "row": 5, "col": 66 },
-        { "row": 6, "col": 66 },
-        { "row": 7, "col": 66 }
+        { "row": 6, "col": 53 },
+        { "row": 6, "col": 52 },
+        { "row": 6, "col": 51 },
+        { "row": 6, "col": 50 },
+        { "row": 6, "col": 49 },
+        { "row": 6, "col": 48 },
+        { "row": 6, "col": 47 },
+        { "row": 6, "col": 46 },
+        { "row": 6, "col": 45 },
+        { "row": 6, "col": 44 },
+        { "row": 6, "col": 43 },
+        { "row": 6, "col": 42 },
+        { "row": 6, "col": 41 },
+        { "row": 6, "col": 40 },
+        { "row": 6, "col": 39 },
+        { "row": 6, "col": 38 },
+        { "row": 6, "col": 37 },
+        { "row": 6, "col": 36 },
+        { "row": 6, "col": 35 },
+        { "row": 6, "col": 34 },
+        { "row": 6, "col": 33 },
+        { "row": 7, "col": 33 }
       ]
+    },
+    {
+      "id": "e7",
+      "from": "transcoding-workers",
+      "to": "hls-720p",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 5, "col": 53 },
+        { "row": 6, "col": 53 },
+        { "row": 7, "col": 53 }
+      ]
+    },
+    {
+      "id": "e8",
+      "from": "transcoding-workers",
+      "to": "hls-480p",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 5, "col": 53 },
+        { "row": 6, "col": 53 },
+        { "row": 6, "col": 54 },
+        { "row": 6, "col": 55 },
+        { "row": 6, "col": 56 },
+        { "row": 6, "col": 57 },
+        { "row": 6, "col": 58 },
+        { "row": 6, "col": 59 },
+        { "row": 6, "col": 60 },
+        { "row": 6, "col": 61 },
+        { "row": 6, "col": 62 },
+        { "row": 6, "col": 63 },
+        { "row": 6, "col": 64 },
+        { "row": 6, "col": 65 },
+        { "row": 6, "col": 66 },
+        { "row": 6, "col": 67 },
+        { "row": 6, "col": 68 },
+        { "row": 6, "col": 69 },
+        { "row": 6, "col": 70 },
+        { "row": 6, "col": 71 },
+        { "row": 6, "col": 72 },
+        { "row": 6, "col": 73 },
+        { "row": 7, "col": 73 }
+      ]
+    },
+    {
+      "id": "e9",
+      "from": "hls-1080p",
+      "to": "video-segments-s3",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 9, "col": 33 },
+        { "row": 10, "col": 33 },
+        { "row": 10, "col": 34 },
+        { "row": 10, "col": 35 },
+        { "row": 10, "col": 36 },
+        { "row": 10, "col": 37 },
+        { "row": 10, "col": 38 },
+        { "row": 10, "col": 39 },
+        { "row": 10, "col": 40 },
+        { "row": 10, "col": 41 },
+        { "row": 10, "col": 42 },
+        { "row": 10, "col": 43 },
+        { "row": 10, "col": 44 },
+        { "row": 10, "col": 45 },
+        { "row": 10, "col": 46 },
+        { "row": 10, "col": 47 },
+        { "row": 10, "col": 48 },
+        { "row": 10, "col": 49 },
+        { "row": 10, "col": 50 },
+        { "row": 10, "col": 51 },
+        { "row": 10, "col": 52 },
+        { "row": 10, "col": 53 },
+        { "row": 11, "col": 53 },
+        { "row": 12, "col": 53 }
+      ]
+    },
+    {
+      "id": "e10",
+      "from": "hls-720p",
+      "to": "video-segments-s3",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 9, "col": 53 },
+        { "row": 10, "col": 53 },
+        { "row": 11, "col": 53 },
+        { "row": 12, "col": 53 }
+      ]
+    },
+    {
+      "id": "e11",
+      "from": "hls-480p",
+      "to": "video-segments-s3",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 9, "col": 73 },
+        { "row": 10, "col": 73 },
+        { "row": 10, "col": 72 },
+        { "row": 10, "col": 71 },
+        { "row": 10, "col": 70 },
+        { "row": 10, "col": 69 },
+        { "row": 10, "col": 68 },
+        { "row": 10, "col": 67 },
+        { "row": 10, "col": 66 },
+        { "row": 10, "col": 65 },
+        { "row": 10, "col": 64 },
+        { "row": 10, "col": 63 },
+        { "row": 10, "col": 62 },
+        { "row": 10, "col": 61 },
+        { "row": 10, "col": 60 },
+        { "row": 10, "col": 59 },
+        { "row": 10, "col": 58 },
+        { "row": 10, "col": 57 },
+        { "row": 10, "col": 56 },
+        { "row": 10, "col": 55 },
+        { "row": 10, "col": 54 },
+        { "row": 10, "col": 53 },
+        { "row": 11, "col": 53 },
+        { "row": 12, "col": 53 }
+      ]
+    },
+    {
+      "id": "e12",
+      "from": "cdn",
+      "to": "viewers",
+      "label": "stream",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 13, "col": 22 },
+        { "row": 13, "col": 21 },
+        { "row": 13, "col": 20 },
+        { "row": 13, "col": 19 },
+        { "row": 13, "col": 18 },
+        { "row": 13, "col": 17 },
+        { "row": 13, "col": 16 },
+        { "row": 13, "col": 15 },
+        { "row": 13, "col": 14 },
+        { "row": 13, "col": 13 },
+        { "row": 13, "col": 12 },
+        { "row": 13, "col": 11 },
+        { "row": 13, "col": 10 }
+      ],
+      "labelSpan": {
+        "row": 13,
+        "col": 13,
+        "width": 8,
+        "height": 1
+      }
+    },
+    {
+      "id": "e13",
+      "from": "video-segments-s3",
+      "to": "cdn",
+      "label": "cache fill",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 13, "col": 46 },
+        { "row": 13, "col": 45 },
+        { "row": 13, "col": 44 },
+        { "row": 13, "col": 43 },
+        { "row": 13, "col": 42 },
+        { "row": 13, "col": 41 },
+        { "row": 13, "col": 40 },
+        { "row": 13, "col": 39 },
+        { "row": 13, "col": 38 },
+        { "row": 13, "col": 37 },
+        { "row": 13, "col": 36 },
+        { "row": 13, "col": 35 },
+        { "row": 13, "col": 34 },
+        { "row": 13, "col": 33 },
+        { "row": 13, "col": 32 },
+        { "row": 13, "col": 31 },
+        { "row": 13, "col": 30 }
+      ],
+      "labelSpan": {
+        "row": 13,
+        "col": 33,
+        "width": 12,
+        "height": 1
+      }
     }
   ],
   "groups": [],
@@ -215,7 +512,7 @@
   "meta": {
     "source": "parser",
     "layoutHint": "flow",
-    "gridWidth": 70,
-    "gridHeight": 9
+    "gridWidth": 102,
+    "gridHeight": 14
   }
 }

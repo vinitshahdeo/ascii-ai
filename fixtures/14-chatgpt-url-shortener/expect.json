@@ -1,19 +1,22 @@
 {
-  "description": "URL shortener in the ASCII box style ChatGPT tends to use.",
+  "description": "URL shortener in the ASCII box style ChatGPT tends to use: separate write and read paths into one wide box.",
   "source": "synthetic (ChatGPT-style)",
   "nodes": [
     "Client",
     "Load Balancer",
-    "API Servers",
+    "Shorten Service",
+    "Redirect Service",
+    "ID Gen Service\n(Snowflake)",
     "Cache (Redis)",
-    "Database\n(NoSQL/KV)",
-    "ID Generator\n(Snowflake)"
+    "URL DB\n(DynamoDB)"
   ],
   "edges": [
     "Client -> Load Balancer",
-    "Load Balancer -> API Servers",
-    "API Servers -> Cache (Redis)",
-    "API Servers -> Database\n(NoSQL/KV)",
-    "ID Generator\n(Snowflake) -> Database\n(NoSQL/KV)"
+    "Load Balancer -> Shorten Service : create",
+    "Load Balancer -> Redirect Service : redirect",
+    "Shorten Service -> ID Gen Service\n(Snowflake) : next ID",
+    "Shorten Service -> URL DB\n(DynamoDB) : save URL",
+    "Redirect Service -> Cache (Redis) : lookup",
+    "Redirect Service -> URL DB\n(DynamoDB) : cache miss"
   ]
 }

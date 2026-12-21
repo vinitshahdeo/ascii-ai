@@ -4,14 +4,21 @@
   "nodes": [
     "Driver App",
     "Location Service",
-    "Rider App",
+    "Geo Index\n(Redis)",
+    "Push Service",
     "Matching Service",
+    "Rider App",
+    "Trip Service",
     "Trips DB"
   ],
   "edges": [
-    "Driver App -> Location Service : location",
-    "Location Service -> Matching Service : nearby drivers",
-    "Rider App -> Matching Service : request",
-    "Matching Service -> Trips DB"
+    "Driver App -> Location Service : GPS updates",
+    "Location Service -> Geo Index\n(Redis) : store",
+    "Rider App -> Trip Service : request ride",
+    "Trip Service -> Trips DB : save trip",
+    "Trip Service -> Matching Service : find driver",
+    "Matching Service -> Geo Index\n(Redis) : nearby drivers",
+    "Matching Service -> Push Service : notify",
+    "Push Service -> Driver App : ride offer"
   ]
 }

@@ -1,15 +1,23 @@
 {
-  "description": "Fan-out from a box border ┬ through ┌ ┼ ┐.",
+  "description": "Fan-out from a box border ┬ through ┌ ┼ ┐: an API gateway in front of services that each own a database.",
   "source": "synthetic",
   "nodes": [
-    "Router",
-    "Orders",
-    "Payments",
-    "Users"
+    "Client",
+    "API Gateway",
+    "User Service",
+    "Order Service",
+    "Payment Service",
+    "Users DB",
+    "Orders DB",
+    "Payments DB"
   ],
   "edges": [
-    "Router -> Orders",
-    "Router -> Payments",
-    "Router -> Users"
+    "Client -> API Gateway : HTTPS",
+    "API Gateway -> User Service",
+    "API Gateway -> Order Service",
+    "API Gateway -> Payment Service",
+    "User Service -> Users DB",
+    "Order Service -> Orders DB",
+    "Payment Service -> Payments DB"
   ]
 }

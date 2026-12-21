@@ -57,6 +57,11 @@ describe('parser behaviour', () => {
     expect(describeEdges(parse('[A] <-- (sync) -- [B]').ir)).toEqual(['B -> A : sync']);
   });
 
+  it('reads an edge that starts at a group border', () => {
+    const src = ['┌───── VPC ─────┐', '│               │', '│  [Web Server] │───▶ [S3]', '│               │', '└───────────────┘'].join('\n');
+    expect(describeEdges(parse(src).ir)).toEqual(['VPC -> S3']);
+  });
+
   it('reads a vertical line split by a label', () => {
     const src = ['[Top]', '  │', 'query', '  │', '  ▼', '[Bottom]'].join('\n');
     expect(describeEdges(parse(src).ir)).toEqual(['Top -> Bottom : query']);

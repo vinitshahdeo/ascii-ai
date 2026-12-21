@@ -1,17 +1,23 @@
 {
-  "description": "Chat app in the Unicode box style Claude tends to use; labels above and beside lines.",
+  "description": "Chat app in the Unicode box style Claude tends to use; labels above and beside lines, and a parallel pair of vertical edges.",
   "source": "synthetic (Claude-style)",
   "nodes": [
     "Client",
     "Chat Gateway",
-    "Push Service",
-    "Message Queue",
+    "Session Store\n(Redis)",
+    "Chat Service",
+    "Push Queue",
+    "Push Service\n(APNs / FCM)",
     "Messages DB\n(Cassandra)"
   ],
   "edges": [
     "Client <-> Chat Gateway : WebSocket",
-    "Chat Gateway -> Message Queue : publish",
-    "Message Queue -> Push Service : consume",
-    "Message Queue -> Messages DB\n(Cassandra)"
+    "Chat Gateway -> Session Store\n(Redis) : register",
+    "Chat Gateway -> Chat Service : send",
+    "Chat Service -> Chat Gateway : deliver",
+    "Chat Service -> Session Store\n(Redis) : find gateway",
+    "Chat Service -> Push Queue : offline",
+    "Push Queue -> Push Service\n(APNs / FCM) : consume",
+    "Chat Service -> Messages DB\n(Cassandra) : persist"
   ]
 }

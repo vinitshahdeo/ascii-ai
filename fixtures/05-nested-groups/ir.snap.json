@@ -1,29 +1,16 @@
 {
   "nodes": [
     {
-      "id": "s3",
-      "label": "S3",
-      "shape": "rect",
-      "span": {
-        "row": 3,
-        "col": 45,
-        "width": 11,
-        "height": 3
-      },
-      "kind": "storage",
-      "groupId": "group-aws-region"
-    },
-    {
-      "id": "web-server",
-      "label": "Web Server",
+      "id": "alb",
+      "label": "ALB",
       "shape": "rect",
       "span": {
         "row": 4,
         "col": 7,
-        "width": 12,
+        "width": 5,
         "height": 1
       },
-      "kind": "service",
+      "kind": "loadbalancer",
       "groupId": "group-vpc"
     },
     {
@@ -32,40 +19,111 @@
       "shape": "rect",
       "span": {
         "row": 4,
-        "col": 25,
+        "col": 18,
         "width": 12,
         "height": 1
       },
       "kind": "service",
       "groupId": "group-vpc"
+    },
+    {
+      "id": "rds-postgres",
+      "label": "RDS Postgres",
+      "shape": "rect",
+      "span": {
+        "row": 4,
+        "col": 36,
+        "width": 14,
+        "height": 1
+      },
+      "kind": "database",
+      "groupId": "group-vpc"
+    },
+    {
+      "id": "s3",
+      "label": "S3",
+      "shape": "rect",
+      "span": {
+        "row": 5,
+        "col": 56,
+        "width": 11,
+        "height": 3
+      },
+      "kind": "storage",
+      "groupId": "group-aws-region"
     }
   ],
   "edges": [
     {
       "id": "e1",
-      "from": "web-server",
+      "from": "alb",
       "to": "app-server",
       "arrowStart": false,
       "arrowEnd": true,
       "style": "solid",
       "path": [
-        { "row": 4, "col": 20 },
-        { "row": 4, "col": 21 },
-        { "row": 4, "col": 22 },
-        { "row": 4, "col": 23 }
+        { "row": 4, "col": 13 },
+        { "row": 4, "col": 14 },
+        { "row": 4, "col": 15 },
+        { "row": 4, "col": 16 }
       ]
     },
     {
       "id": "e2",
-      "from": "group-vpc",
+      "from": "app-server",
+      "to": "rds-postgres",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 4, "col": 31 },
+        { "row": 4, "col": 32 },
+        { "row": 4, "col": 33 },
+        { "row": 4, "col": 34 }
+      ]
+    },
+    {
+      "id": "e3",
+      "from": "app-server",
       "to": "s3",
       "arrowStart": false,
       "arrowEnd": true,
       "style": "solid",
       "path": [
-        { "row": 4, "col": 42 },
-        { "row": 4, "col": 43 },
-        { "row": 4, "col": 44 }
+        { "row": 5, "col": 23 },
+        { "row": 6, "col": 23 },
+        { "row": 6, "col": 24 },
+        { "row": 6, "col": 25 },
+        { "row": 6, "col": 26 },
+        { "row": 6, "col": 27 },
+        { "row": 6, "col": 28 },
+        { "row": 6, "col": 29 },
+        { "row": 6, "col": 30 },
+        { "row": 6, "col": 31 },
+        { "row": 6, "col": 32 },
+        { "row": 6, "col": 33 },
+        { "row": 6, "col": 34 },
+        { "row": 6, "col": 35 },
+        { "row": 6, "col": 36 },
+        { "row": 6, "col": 37 },
+        { "row": 6, "col": 38 },
+        { "row": 6, "col": 39 },
+        { "row": 6, "col": 40 },
+        { "row": 6, "col": 41 },
+        { "row": 6, "col": 42 },
+        { "row": 6, "col": 43 },
+        { "row": 6, "col": 44 },
+        { "row": 6, "col": 45 },
+        { "row": 6, "col": 46 },
+        { "row": 6, "col": 47 },
+        { "row": 6, "col": 48 },
+        { "row": 6, "col": 49 },
+        { "row": 6, "col": 50 },
+        { "row": 6, "col": 51 },
+        { "row": 6, "col": 52 },
+        { "row": 6, "col": 53 },
+        { "row": 6, "col": 54 },
+        { "row": 6, "col": 55 }
       ]
     }
   ],
@@ -76,8 +134,8 @@
       "span": {
         "row": 0,
         "col": 0,
-        "width": 60,
-        "height": 9
+        "width": 72,
+        "height": 11
       }
     },
     {
@@ -86,8 +144,8 @@
       "span": {
         "row": 2,
         "col": 3,
-        "width": 39,
-        "height": 5
+        "width": 49,
+        "height": 7
       }
     }
   ],
@@ -97,7 +155,7 @@
   "meta": {
     "source": "parser",
     "layoutHint": "flow",
-    "gridWidth": 60,
-    "gridHeight": 9
+    "gridWidth": 72,
+    "gridHeight": 11
   }
 }

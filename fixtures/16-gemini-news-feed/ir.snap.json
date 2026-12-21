@@ -30,7 +30,7 @@
       "shape": "rect",
       "span": {
         "row": 0,
-        "col": 31,
+        "col": 44,
         "width": 14,
         "height": 1
       },
@@ -41,8 +41,8 @@
       "label": "Feed Cache (Redis)",
       "shape": "rect",
       "span": {
-        "row": 3,
-        "col": 30,
+        "row": 0,
+        "col": 75,
         "width": 20,
         "height": 1
       },
@@ -53,33 +53,57 @@
       "label": "Post Service",
       "shape": "rect",
       "span": {
-        "row": 6,
-        "col": 0,
+        "row": 4,
+        "col": 11,
         "width": 14,
         "height": 1
       },
       "kind": "service"
     },
     {
+      "id": "posts-db",
+      "label": "Posts DB",
+      "shape": "rect",
+      "span": {
+        "row": 4,
+        "col": 46,
+        "width": 10,
+        "height": 1
+      },
+      "kind": "database"
+    },
+    {
+      "id": "kafka",
+      "label": "Kafka",
+      "shape": "rect",
+      "span": {
+        "row": 8,
+        "col": 15,
+        "width": 7,
+        "height": 1
+      },
+      "kind": "queue"
+    },
+    {
       "id": "fanout-workers",
       "label": "Fanout Workers",
       "shape": "rect",
       "span": {
-        "row": 6,
-        "col": 19,
+        "row": 8,
+        "col": 30,
         "width": 16,
         "height": 1
       },
       "kind": "worker"
     },
     {
-      "id": "posts-db",
-      "label": "Posts DB",
+      "id": "social-graph-db",
+      "label": "Social Graph DB",
       "shape": "rect",
       "span": {
-        "row": 9,
-        "col": 2,
-        "width": 10,
+        "row": 12,
+        "col": 30,
+        "width": 17,
         "height": 1
       },
       "kind": "database"
@@ -103,65 +127,260 @@
       "id": "e2",
       "from": "load-balancer",
       "to": "feed-service",
+      "label": "read feed",
       "arrowStart": false,
       "arrowEnd": true,
       "style": "solid",
       "path": [
         { "row": 0, "col": 27 },
         { "row": 0, "col": 28 },
-        { "row": 0, "col": 29 }
-      ]
+        { "row": 0, "col": 29 },
+        { "row": 0, "col": 30 },
+        { "row": 0, "col": 31 },
+        { "row": 0, "col": 32 },
+        { "row": 0, "col": 33 },
+        { "row": 0, "col": 34 },
+        { "row": 0, "col": 35 },
+        { "row": 0, "col": 36 },
+        { "row": 0, "col": 37 },
+        { "row": 0, "col": 38 },
+        { "row": 0, "col": 39 },
+        { "row": 0, "col": 40 },
+        { "row": 0, "col": 41 },
+        { "row": 0, "col": 42 }
+      ],
+      "labelSpan": {
+        "row": 0,
+        "col": 29,
+        "width": 11,
+        "height": 1
+      }
     },
     {
       "id": "e3",
       "from": "feed-service",
       "to": "feed-cache-redis",
+      "label": "post IDs",
       "arrowStart": false,
       "arrowEnd": true,
       "style": "solid",
       "path": [
-        { "row": 1, "col": 37 },
-        { "row": 2, "col": 37 }
-      ]
+        { "row": 0, "col": 59 },
+        { "row": 0, "col": 60 },
+        { "row": 0, "col": 61 },
+        { "row": 0, "col": 62 },
+        { "row": 0, "col": 63 },
+        { "row": 0, "col": 64 },
+        { "row": 0, "col": 65 },
+        { "row": 0, "col": 66 },
+        { "row": 0, "col": 67 },
+        { "row": 0, "col": 68 },
+        { "row": 0, "col": 69 },
+        { "row": 0, "col": 70 },
+        { "row": 0, "col": 71 },
+        { "row": 0, "col": 72 },
+        { "row": 0, "col": 73 }
+      ],
+      "labelSpan": {
+        "row": 0,
+        "col": 61,
+        "width": 10,
+        "height": 1
+      }
     },
     {
       "id": "e4",
-      "from": "fanout-workers",
-      "to": "feed-cache-redis",
+      "from": "load-balancer",
+      "to": "post-service",
+      "label": "create post",
       "arrowStart": false,
       "arrowEnd": true,
       "style": "solid",
       "path": [
-        { "row": 6, "col": 36 },
-        { "row": 6, "col": 37 },
-        { "row": 5, "col": 37 },
-        { "row": 4, "col": 37 }
-      ]
+        { "row": 1, "col": 18 },
+        { "row": 2, "col": 18 },
+        { "row": 3, "col": 18 }
+      ],
+      "labelSpan": {
+        "row": 2,
+        "col": 20,
+        "width": 13,
+        "height": 1
+      }
     },
     {
       "id": "e5",
+      "from": "feed-service",
+      "to": "posts-db",
+      "label": "load posts",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 1, "col": 50 },
+        { "row": 2, "col": 50 },
+        { "row": 3, "col": 50 }
+      ],
+      "labelSpan": {
+        "row": 2,
+        "col": 52,
+        "width": 12,
+        "height": 1
+      }
+    },
+    {
+      "id": "e6",
+      "from": "fanout-workers",
+      "to": "feed-cache-redis",
+      "label": "add post ID",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 8, "col": 47 },
+        { "row": 8, "col": 48 },
+        { "row": 8, "col": 49 },
+        { "row": 8, "col": 50 },
+        { "row": 8, "col": 51 },
+        { "row": 8, "col": 52 },
+        { "row": 8, "col": 53 },
+        { "row": 8, "col": 54 },
+        { "row": 8, "col": 55 },
+        { "row": 8, "col": 56 },
+        { "row": 8, "col": 57 },
+        { "row": 8, "col": 58 },
+        { "row": 8, "col": 59 },
+        { "row": 8, "col": 60 },
+        { "row": 8, "col": 61 },
+        { "row": 8, "col": 62 },
+        { "row": 8, "col": 63 },
+        { "row": 8, "col": 64 },
+        { "row": 8, "col": 65 },
+        { "row": 8, "col": 66 },
+        { "row": 8, "col": 67 },
+        { "row": 8, "col": 68 },
+        { "row": 8, "col": 69 },
+        { "row": 8, "col": 70 },
+        { "row": 8, "col": 71 },
+        { "row": 8, "col": 72 },
+        { "row": 8, "col": 73 },
+        { "row": 8, "col": 74 },
+        { "row": 8, "col": 75 },
+        { "row": 8, "col": 76 },
+        { "row": 8, "col": 77 },
+        { "row": 8, "col": 78 },
+        { "row": 8, "col": 79 },
+        { "row": 8, "col": 80 },
+        { "row": 8, "col": 81 },
+        { "row": 8, "col": 82 },
+        { "row": 8, "col": 83 },
+        { "row": 8, "col": 84 },
+        { "row": 7, "col": 84 },
+        { "row": 6, "col": 84 },
+        { "row": 5, "col": 84 },
+        { "row": 4, "col": 84 },
+        { "row": 3, "col": 84 },
+        { "row": 2, "col": 84 },
+        { "row": 1, "col": 84 }
+      ],
+      "labelSpan": {
+        "row": 8,
+        "col": 55,
+        "width": 13,
+        "height": 1
+      }
+    },
+    {
+      "id": "e7",
       "from": "post-service",
+      "to": "posts-db",
+      "label": "save",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 4, "col": 26 },
+        { "row": 4, "col": 27 },
+        { "row": 4, "col": 28 },
+        { "row": 4, "col": 29 },
+        { "row": 4, "col": 30 },
+        { "row": 4, "col": 31 },
+        { "row": 4, "col": 32 },
+        { "row": 4, "col": 33 },
+        { "row": 4, "col": 34 },
+        { "row": 4, "col": 35 },
+        { "row": 4, "col": 36 },
+        { "row": 4, "col": 37 },
+        { "row": 4, "col": 38 },
+        { "row": 4, "col": 39 },
+        { "row": 4, "col": 40 },
+        { "row": 4, "col": 41 },
+        { "row": 4, "col": 42 },
+        { "row": 4, "col": 43 },
+        { "row": 4, "col": 44 }
+      ],
+      "labelSpan": {
+        "row": 4,
+        "col": 33,
+        "width": 6,
+        "height": 1
+      }
+    },
+    {
+      "id": "e8",
+      "from": "post-service",
+      "to": "kafka",
+      "label": "post created",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 5, "col": 18 },
+        { "row": 6, "col": 18 },
+        { "row": 7, "col": 18 }
+      ],
+      "labelSpan": {
+        "row": 6,
+        "col": 20,
+        "width": 14,
+        "height": 1
+      }
+    },
+    {
+      "id": "e9",
+      "from": "kafka",
       "to": "fanout-workers",
       "arrowStart": false,
       "arrowEnd": true,
       "style": "solid",
       "path": [
-        { "row": 6, "col": 15 },
-        { "row": 6, "col": 16 },
-        { "row": 6, "col": 17 }
+        { "row": 8, "col": 23 },
+        { "row": 8, "col": 24 },
+        { "row": 8, "col": 25 },
+        { "row": 8, "col": 26 },
+        { "row": 8, "col": 27 },
+        { "row": 8, "col": 28 }
       ]
     },
     {
-      "id": "e6",
-      "from": "post-service",
-      "to": "posts-db",
+      "id": "e10",
+      "from": "fanout-workers",
+      "to": "social-graph-db",
+      "label": "get followers",
       "arrowStart": false,
       "arrowEnd": true,
       "style": "solid",
       "path": [
-        { "row": 7, "col": 7 },
-        { "row": 8, "col": 7 }
-      ]
+        { "row": 9, "col": 37 },
+        { "row": 10, "col": 37 },
+        { "row": 11, "col": 37 }
+      ],
+      "labelSpan": {
+        "row": 10,
+        "col": 39,
+        "width": 15,
+        "height": 1
+      }
     }
   ],
   "groups": [],
@@ -171,7 +390,7 @@
   "meta": {
     "source": "parser",
     "layoutHint": "flow",
-    "gridWidth": 50,
-    "gridHeight": 10
+    "gridWidth": 95,
+    "gridHeight": 13
   }
 }

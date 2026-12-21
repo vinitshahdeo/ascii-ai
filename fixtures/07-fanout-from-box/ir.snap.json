@@ -1,104 +1,223 @@
 {
   "nodes": [
     {
-      "id": "router",
-      "label": "Router",
+      "id": "client",
+      "label": "Client",
       "shape": "rect",
       "span": {
         "row": 0,
-        "col": 7,
-        "width": 14,
-        "height": 3
-      }
-    },
-    {
-      "id": "orders",
-      "label": "Orders",
-      "shape": "rect",
-      "span": {
-        "row": 5,
-        "col": 0,
+        "col": 18,
         "width": 8,
-        "height": 1
-      }
-    },
-    {
-      "id": "payments",
-      "label": "Payments",
-      "shape": "rect",
-      "span": {
-        "row": 5,
-        "col": 9,
-        "width": 10,
-        "height": 1
-      }
-    },
-    {
-      "id": "users",
-      "label": "Users",
-      "shape": "rect",
-      "span": {
-        "row": 5,
-        "col": 20,
-        "width": 7,
         "height": 1
       },
       "kind": "client"
+    },
+    {
+      "id": "api-gateway",
+      "label": "API Gateway",
+      "shape": "rect",
+      "span": {
+        "row": 3,
+        "col": 15,
+        "width": 15,
+        "height": 3
+      },
+      "kind": "gateway"
+    },
+    {
+      "id": "user-service",
+      "label": "User Service",
+      "shape": "rect",
+      "span": {
+        "row": 8,
+        "col": 0,
+        "width": 14,
+        "height": 1
+      },
+      "kind": "service"
+    },
+    {
+      "id": "order-service",
+      "label": "Order Service",
+      "shape": "rect",
+      "span": {
+        "row": 8,
+        "col": 15,
+        "width": 15,
+        "height": 1
+      },
+      "kind": "service"
+    },
+    {
+      "id": "payment-service",
+      "label": "Payment Service",
+      "shape": "rect",
+      "span": {
+        "row": 8,
+        "col": 31,
+        "width": 17,
+        "height": 1
+      },
+      "kind": "service"
+    },
+    {
+      "id": "users-db",
+      "label": "Users DB",
+      "shape": "rect",
+      "span": {
+        "row": 11,
+        "col": 2,
+        "width": 10,
+        "height": 1
+      },
+      "kind": "database"
+    },
+    {
+      "id": "orders-db",
+      "label": "Orders DB",
+      "shape": "rect",
+      "span": {
+        "row": 11,
+        "col": 17,
+        "width": 11,
+        "height": 1
+      },
+      "kind": "database"
+    },
+    {
+      "id": "payments-db",
+      "label": "Payments DB",
+      "shape": "rect",
+      "span": {
+        "row": 11,
+        "col": 32,
+        "width": 13,
+        "height": 1
+      },
+      "kind": "database"
     }
   ],
   "edges": [
     {
       "id": "e1",
-      "from": "router",
-      "to": "orders",
+      "from": "client",
+      "to": "api-gateway",
+      "label": "HTTPS",
       "arrowStart": false,
       "arrowEnd": true,
       "style": "solid",
       "path": [
-        { "row": 3, "col": 13 },
-        { "row": 3, "col": 12 },
-        { "row": 3, "col": 11 },
-        { "row": 3, "col": 10 },
-        { "row": 3, "col": 9 },
-        { "row": 3, "col": 8 },
-        { "row": 3, "col": 7 },
-        { "row": 3, "col": 6 },
-        { "row": 3, "col": 5 },
-        { "row": 3, "col": 4 },
-        { "row": 4, "col": 4 }
-      ]
+        { "row": 1, "col": 22 },
+        { "row": 2, "col": 22 }
+      ],
+      "labelSpan": {
+        "row": 1,
+        "col": 24,
+        "width": 5,
+        "height": 1
+      }
     },
     {
       "id": "e2",
-      "from": "router",
-      "to": "payments",
+      "from": "api-gateway",
+      "to": "user-service",
       "arrowStart": false,
       "arrowEnd": true,
       "style": "solid",
       "path": [
-        { "row": 3, "col": 13 },
-        { "row": 4, "col": 13 }
+        { "row": 6, "col": 22 },
+        { "row": 6, "col": 21 },
+        { "row": 6, "col": 20 },
+        { "row": 6, "col": 19 },
+        { "row": 6, "col": 18 },
+        { "row": 6, "col": 17 },
+        { "row": 6, "col": 16 },
+        { "row": 6, "col": 15 },
+        { "row": 6, "col": 14 },
+        { "row": 6, "col": 13 },
+        { "row": 6, "col": 12 },
+        { "row": 6, "col": 11 },
+        { "row": 6, "col": 10 },
+        { "row": 6, "col": 9 },
+        { "row": 6, "col": 8 },
+        { "row": 6, "col": 7 },
+        { "row": 7, "col": 7 }
       ]
     },
     {
       "id": "e3",
-      "from": "router",
-      "to": "users",
+      "from": "api-gateway",
+      "to": "order-service",
       "arrowStart": false,
       "arrowEnd": true,
       "style": "solid",
       "path": [
-        { "row": 3, "col": 13 },
-        { "row": 3, "col": 14 },
-        { "row": 3, "col": 15 },
-        { "row": 3, "col": 16 },
-        { "row": 3, "col": 17 },
-        { "row": 3, "col": 18 },
-        { "row": 3, "col": 19 },
-        { "row": 3, "col": 20 },
-        { "row": 3, "col": 21 },
-        { "row": 3, "col": 22 },
-        { "row": 4, "col": 22 }
+        { "row": 6, "col": 22 },
+        { "row": 7, "col": 22 }
+      ]
+    },
+    {
+      "id": "e4",
+      "from": "api-gateway",
+      "to": "payment-service",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 6, "col": 22 },
+        { "row": 6, "col": 23 },
+        { "row": 6, "col": 24 },
+        { "row": 6, "col": 25 },
+        { "row": 6, "col": 26 },
+        { "row": 6, "col": 27 },
+        { "row": 6, "col": 28 },
+        { "row": 6, "col": 29 },
+        { "row": 6, "col": 30 },
+        { "row": 6, "col": 31 },
+        { "row": 6, "col": 32 },
+        { "row": 6, "col": 33 },
+        { "row": 6, "col": 34 },
+        { "row": 6, "col": 35 },
+        { "row": 6, "col": 36 },
+        { "row": 6, "col": 37 },
+        { "row": 6, "col": 38 },
+        { "row": 7, "col": 38 }
+      ]
+    },
+    {
+      "id": "e5",
+      "from": "user-service",
+      "to": "users-db",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 9, "col": 7 },
+        { "row": 10, "col": 7 }
+      ]
+    },
+    {
+      "id": "e6",
+      "from": "order-service",
+      "to": "orders-db",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 9, "col": 22 },
+        { "row": 10, "col": 22 }
+      ]
+    },
+    {
+      "id": "e7",
+      "from": "payment-service",
+      "to": "payments-db",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 9, "col": 38 },
+        { "row": 10, "col": 38 }
       ]
     }
   ],
@@ -109,7 +228,7 @@
   "meta": {
     "source": "parser",
     "layoutHint": "flow",
-    "gridWidth": 27,
-    "gridHeight": 6
+    "gridWidth": 48,
+    "gridHeight": 12
   }
 }
