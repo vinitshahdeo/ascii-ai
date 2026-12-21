@@ -70,7 +70,7 @@ export function Footer() {
           <Logo size={20} />
           <span>{APP_NAME}</span>
         </a>
-        <p>Runs in your browser, with no sign-up and no analytics. {APP_NAME} is a working name.</p>
+        <p>Convert ASCII diagrams from AI chats into editable diagrams</p>
         <nav aria-label="Footer">
           <a href="/app/">Editor</a>
           <a href="/guide/">Guide</a>
