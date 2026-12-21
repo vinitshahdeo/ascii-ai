@@ -1,0 +1,9 @@
+          [Users] ──> [Geo DNS]
+                          │
+       ┌──────────────────┼──────────────────┐
+       ▼                  ▼                  ▼
+[Edge Cache US]    [Edge Cache EU]   [Edge Cache APAC]
+       │                  │                  │
+       ├──────────────────┴──────────────────┘
+       ▼
+[Origin Shield] ──(miss)──> [Origin Server] ──> [S3 Bucket]

@@ -212,7 +212,7 @@ test.describe('site', () => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Your AI drew it in ASCII. Get the real diagram.');
     await expect(page.getByTestId('landing-demo').locator('g.node')).toHaveCount(4);
-    await expect(page.locator('.gallery .card')).toHaveCount(10);
+    await expect(page.locator('.gallery .card')).toHaveCount(12);
     await page.locator('.gallery .card', { hasText: 'Chat app' }).click();
     await expect(page.getByTestId('stats')).toContainText('5 nodes · 4 edges');
   });

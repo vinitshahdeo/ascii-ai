@@ -34,7 +34,7 @@ pnpm --filter @ascii-ai/web build        # static site in apps/web/dist (deploy 
 pnpm --filter @ascii-ai/web test         # Playwright: builds, serves on :4173, runs every export
 ```
 
-- **`/`**: the golden example as a live before/after demo, plus a gallery of 10 system designs built from `fixtures/`.
+- **`/`**: the golden example as a live before/after demo, plus a gallery of 12 system designs built from `fixtures/`.
 - **`/app`**: CodeMirror on the left (paste or drop a file), a live preview on the right. The toolbar has style (clean/sketch), theme, layout (faithful/auto) and direction, an icons toggle, Share, "Edit on canvas" (a one-way copy into an embedded Excalidraw) and Export. Text the parser couldn't use is underlined, and hovering it explains why.
 - **`/guide`**: the syntax the parser understands, with live examples and a copyable "add this to your prompt" snippet.
 - **Share links and deep links:** the ASCII and the options are lz-string-compressed into the URL hash (`#ascii=…&style=sketch&theme=dark&layout=auto&dir=TB&icons=0`). The hash never reaches a server.

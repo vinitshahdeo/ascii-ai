@@ -1,0 +1,9 @@
+[User] ──(task)──> [Agent Orchestrator] <──> [Memory Store (Redis)]
+                            │
+         ┌──────────────────┼──────────────────┐
+         ▼                  ▼                  ▼
+ [Research Agent]    [Coding Agent]     [Review Agent]
+         │                  │                  │
+         └──────────────────┼──────────────────┘
+                            ▼
+                      [LLM Gateway] ──> [Model Providers]

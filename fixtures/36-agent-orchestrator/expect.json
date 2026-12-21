@@ -1,0 +1,25 @@
+{
+  "description": "Agent orchestrator: a two-way link to memory, fan-out to agents and fan-in to an LLM gateway.",
+  "source": "synthetic",
+  "nodes": [
+    "User",
+    "Agent Orchestrator",
+    "Memory Store (Redis)",
+    "Research Agent",
+    "Coding Agent",
+    "Review Agent",
+    "LLM Gateway",
+    "Model Providers"
+  ],
+  "edges": [
+    "User -> Agent Orchestrator : task",
+    "Agent Orchestrator <-> Memory Store (Redis)",
+    "Agent Orchestrator -> Research Agent",
+    "Agent Orchestrator -> Coding Agent",
+    "Agent Orchestrator -> Review Agent",
+    "Research Agent -> LLM Gateway",
+    "Coding Agent -> LLM Gateway",
+    "Review Agent -> LLM Gateway",
+    "LLM Gateway -> Model Providers"
+  ]
+}

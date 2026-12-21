@@ -9,6 +9,8 @@ const GALLERY: { fixture: string; title: string; blurb: string }[] = [
   { fixture: '18-ride-sharing', title: 'Ride sharing', blurb: 'Location updates and matching' },
   { fixture: '17-rate-limiter', title: 'Rate limiter', blurb: 'Quota checks against Redis' },
   { fixture: '19-video-streaming-fanout', title: 'Video streaming', blurb: 'Upload, transcode, fan out renditions' },
+  { fixture: '35-distributed-cdn', title: 'Distributed CDN', blurb: 'Geo-routed edge caches with an origin shield' },
+  { fixture: '36-agent-orchestrator', title: 'Agent orchestrator', blurb: 'Fan-out to agents behind one LLM gateway' },
   { fixture: '05-nested-groups', title: 'Region and VPC', blurb: 'Nested groups with titles' },
   { fixture: '07-fanout-from-box', title: 'Service router', blurb: 'Fan-out through junctions' },
   { fixture: '11-tree-unicode', title: 'Project tree', blurb: 'A file tree becomes a hierarchy' },
