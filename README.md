@@ -1,3 +1,10 @@
+<p align="center">
+  <a href="https://peerlist.io/vinitshahdeo/project/asciiai">
+    <img width="490" height="144" alt="ascii-ai" src="https://github.com/user-attachments/assets/800c1c84-41b8-4598-9497-2507666d21d4" />
+  </a>
+</p>
+
+
 <h1 align="center">ascii-ai</h1>
 
 <picture>
