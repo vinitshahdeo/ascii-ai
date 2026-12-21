@@ -1,5 +1,10 @@
 # ascii-ai
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/cover-dark.png">
+  <img src="docs/cover-light.png" alt="ascii-ai: an ASCII architecture diagram on the left becomes a clean, editable diagram on the right">
+</picture>
+
 Turn the ASCII diagrams that ChatGPT, Claude and Gemini draw into real, editable diagrams.
 
 Paste ASCII art and export it to SVG, PNG, Excalidraw, draw.io, Mermaid or JSON. Everything runs in the browser: there is no server, and nothing is uploaded.
@@ -75,7 +80,7 @@ Playwright needs a browser the first time: `pnpm --filter @ascii-ai/web exec pla
 SITE_URL=https://your-domain.com pnpm build
 ```
 
-Page titles and descriptions live in `apps/web/src/seo.ts`. Run `pnpm --filter @ascii-ai/web og` to redraw the link preview image.
+Page titles and descriptions live in `apps/web/src/seo.ts`. Run `pnpm --filter @ascii-ai/web og` to redraw the link preview image, and `pnpm --filter @ascii-ai/web cover` for the cover above.
 
 ## Third-party licenses
 
