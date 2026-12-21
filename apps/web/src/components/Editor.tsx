@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { defaultKeymap, history, historyKeymap } from '@codemirror/commands';
 import { lintGutter, setDiagnostics, type Diagnostic as CmDiagnostic } from '@codemirror/lint';
 import { EditorState } from '@codemirror/state';
-import { EditorView, drawSelection, highlightActiveLine, keymap, lineNumbers, placeholder } from '@codemirror/view';
+import { EditorView, drawSelection, highlightActiveLine, highlightActiveLineGutter, keymap, lineNumbers, placeholder } from '@codemirror/view';
 import type { Diagnostic } from '@ascii-ai/core';
 
 const theme = EditorView.theme({
@@ -10,13 +10,16 @@ const theme = EditorView.theme({
   '.cm-scroller': { fontFamily: "'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace", lineHeight: '1.3' },
   '.cm-content': { caretColor: 'var(--accent)', padding: '12px 0' },
   '.cm-gutters': { backgroundColor: 'var(--editor-gutter)', color: 'var(--muted)', border: 'none' },
+  '.cm-lineNumbers .cm-gutterElement': { minWidth: '27px', padding: '0 3px 0 16px' },
+  // drawSelection() paints its own caret, which is black (invisible in dark mode) unless set here
+  '&.cm-focused .cm-cursor': { borderLeftColor: 'var(--accent-fg)' },
   '.cm-activeLine': { backgroundColor: 'var(--editor-active)' },
   '.cm-activeLineGutter': { backgroundColor: 'var(--editor-active)' },
   '&.cm-focused': { outline: 'none' },
   '.cm-selectionBackground, &.cm-focused .cm-selectionBackground': { backgroundColor: 'var(--selection) !important' },
   '.cm-lintRange-warning': { backgroundImage: 'none', textDecoration: 'underline wavy #f59e0b', textUnderlineOffset: '3px' },
   '.cm-lintRange-info': { backgroundImage: 'none', textDecoration: 'underline dotted #60a5fa', textUnderlineOffset: '3px' },
-  '.cm-tooltip': { border: '1px solid var(--border)', backgroundColor: 'var(--surface)', color: 'var(--text)', borderRadius: '8px' },
+  '.cm-tooltip': { border: '1px solid var(--border)', backgroundColor: 'var(--surface)', color: 'var(--text)', borderRadius: '8px', overflow: 'hidden' },
   '.cm-placeholder': { color: 'var(--muted)' },
 });
 
@@ -58,6 +61,7 @@ export function Editor({
           history(),
           drawSelection(),
           highlightActiveLine(),
+          highlightActiveLineGutter(),
           keymap.of([...defaultKeymap, ...historyKeymap]),
           lintGutter(),
           placeholder('Paste the ASCII diagram from ChatGPT, Claude or Gemini, or drop a .txt file here'),

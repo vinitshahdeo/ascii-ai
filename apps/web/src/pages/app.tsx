@@ -169,30 +169,31 @@ function App() {
             />
             Icons
           </label>
-          <span className="spacer" />
-          <button
-            type="button"
-            className="ghost"
-            onClick={async () => {
-              await copyText(shareUrl(ascii, options));
-              toast('Share link copied. The diagram lives in the link itself.');
-            }}
-          >
-            <Icon name="link" size={15} />
-            Share
-          </button>
-          {canvas ? (
-            <button type="button" onClick={() => setCanvas(null)} data-testid="back-to-preview">
-              <Icon name="arrowLeft" size={15} />
-              Back to preview
+          <div className="toolbar-actions">
+            <button
+              type="button"
+              className="ghost"
+              onClick={async () => {
+                await copyText(shareUrl(ascii, options));
+                toast('Share link copied. The diagram lives in the link itself.');
+              }}
+            >
+              <Icon name="link" size={15} />
+              Share
             </button>
-          ) : (
-            <button type="button" onClick={openCanvas} disabled={!state || !state.result.ir.nodes.length} data-testid="edit-canvas">
-              <Icon name="pencil" size={15} />
-              Edit on canvas
-            </button>
-          )}
-          <ExportMenu state={state} options={options} ascii={ascii} />
+            {canvas ? (
+              <button type="button" onClick={() => setCanvas(null)} data-testid="back-to-preview">
+                <Icon name="arrowLeft" size={15} />
+                Back to preview
+              </button>
+            ) : (
+              <button type="button" onClick={openCanvas} disabled={!state || !state.result.ir.nodes.length} data-testid="edit-canvas">
+                <Icon name="pencil" size={15} />
+                Edit on canvas
+              </button>
+            )}
+            <ExportMenu state={state} options={options} ascii={ascii} />
+          </div>
         </div>
         <div className="split">
           <section className="pane editor-pane" aria-label="ASCII input">
