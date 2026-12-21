@@ -232,7 +232,11 @@ test.describe('site', () => {
       expect(values.every(Boolean)).toBe(true);
       expect(new Set(values).size).toBe(3);
     }
-    for (const h of heads) expect(h).toMatch(/<meta property="og:image" content="[^"]*\/og\.png"/);
+    for (const h of heads) expect(h).toMatch(/<meta property="og:image" content="https:\/\/[^"]+\/og\.png"/);
+    const canonicals = all(/<link rel="canonical" href="(https:.+?)"/);
+    expect(canonicals.map((url) => url && new URL(url).pathname)).toEqual(['/', '/app/', '/guide/']);
+    const sitemap = await (await request.get('/sitemap.xml')).text();
+    for (const url of canonicals) expect(sitemap).toContain(`<loc>${url}</loc>`);
     const image = await request.get('/og.png');
     expect(image.headers()['content-type']).toBe('image/png');
     expect(await (await request.get('/robots.txt')).text()).toContain('Allow: /');

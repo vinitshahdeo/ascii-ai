@@ -7,6 +7,8 @@
 
 Turn the ASCII diagrams that ChatGPT, Claude and Gemini draw into real, editable diagrams.
 
+**Try it at [asciiai.vercel.app](https://asciiai.vercel.app)**, or go straight to the [editor](https://asciiai.vercel.app/app/) or the [syntax guide](https://asciiai.vercel.app/guide/).
+
 Paste ASCII art and export it to SVG, PNG, Excalidraw, draw.io, Mermaid or JSON. Everything runs in the browser: there is no server, and nothing is uploaded.
 
 ```text
@@ -74,7 +76,9 @@ Playwright needs a browser the first time: `pnpm --filter @ascii-ai/web exec pla
 
 ### Deployment
 
-`apps/web/dist` is a static site and can be hosted anywhere. Set `SITE_URL` when building so that canonical links, link previews, structured data and the sitemap use the right address. On Vercel it defaults to the project's production domain.
+The site is live at [asciiai.vercel.app](https://asciiai.vercel.app). `apps/web/dist` is a static site and can be hosted anywhere.
+
+Canonical links, link previews, structured data and the sitemap need the site's address. On Vercel it is the project's production domain; elsewhere it defaults to `SITE_URL` in `apps/web/src/brand.ts`. To host the site at another address, set the `SITE_URL` environment variable when building:
 
 ```sh
 SITE_URL=https://your-domain.com pnpm build
