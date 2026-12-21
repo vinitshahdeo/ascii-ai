@@ -1,4 +1,4 @@
-import { APP_NAME } from '../brand';
+import { APP_NAME, REPO_URL } from '../brand';
 import { usePageTheme } from '../lib/pageTheme';
 import { Icon } from './Icon';
 
@@ -71,6 +71,7 @@ export function Footer() {
         <nav aria-label="Footer">
           <a href="/app/">Editor</a>
           <a href="/guide/">Guide</a>
+          <a href={REPO_URL}>Source code</a>
         </nav>
       </div>
     </footer>
