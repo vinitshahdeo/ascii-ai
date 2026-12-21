@@ -1,0 +1,4 @@
+[Web App] ┄┄┄┄▶ [Analytics]
+[Web App] - - -> [Logger]
+[Worker]  ╌╌╌╌> [Metrics]
+[Cron] .....> [Reports]

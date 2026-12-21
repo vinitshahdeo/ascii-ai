@@ -1,0 +1,9 @@
+╔═════════╗           ╔═════════╗
+║ Primary ║══════════▶║ Standby ║
+╚═════════╝           ╚═════════╝
+       ║
+       ║ WAL shipping
+       ▼
+  [Archive]
+
+[Writer] ===> [Journal]

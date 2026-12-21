@@ -1,0 +1,15 @@
+{
+  "description": "Nodes written as plain words, no brackets.",
+  "source": "synthetic",
+  "nodes": [
+    "Browser",
+    "CDN",
+    "Load Balancer",
+    "Web Server"
+  ],
+  "edges": [
+    "Browser -> CDN",
+    "CDN -> Load Balancer",
+    "Load Balancer -> Web Server"
+  ]
+}

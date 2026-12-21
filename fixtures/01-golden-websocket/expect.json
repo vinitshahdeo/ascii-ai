@@ -1,0 +1,16 @@
+{
+  "description": "The golden example from the spec. Also checked field by field in golden.test.ts.",
+  "source": "spec",
+  "nodes": [
+    "Client App",
+    "L4 Load Balancer",
+    "WebSocket Gateway Node",
+    "Stateless Backend Services"
+  ],
+  "edges": [
+    "Client App -> L4 Load Balancer : Persistent WebSocket",
+    "L4 Load Balancer -> WebSocket Gateway Node",
+    "WebSocket Gateway Node -> Stateless Backend Services : HTTP/gRPC",
+    "Stateless Backend Services -> WebSocket Gateway Node : Redis Pub/Sub / Kafka"
+  ]
+}

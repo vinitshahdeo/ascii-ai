@@ -1,0 +1,22 @@
+{
+  "description": "Groups nested two deep, titles in the top border, an edge leaving a group.",
+  "source": "synthetic",
+  "nodes": [
+    "Web Server",
+    "App Server",
+    "S3"
+  ],
+  "groups": {
+    "AWS Region": [
+      "S3"
+    ],
+    "VPC": [
+      "Web Server",
+      "App Server"
+    ]
+  },
+  "edges": [
+    "Web Server -> App Server",
+    "VPC -> S3"
+  ]
+}

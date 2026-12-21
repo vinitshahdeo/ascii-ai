@@ -1,0 +1,10 @@
+[Frontend App]
+               │
+               ▼
+     [API Server]
+          │
+          ▼
+┌────────────┐
+│ Ingest API │
+│ (Node.js)   │
+└────────────┘

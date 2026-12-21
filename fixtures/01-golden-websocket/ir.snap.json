@@ -1,0 +1,161 @@
+{
+  "nodes": [
+    {
+      "id": "client-app",
+      "label": "Client App",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 0,
+        "width": 12,
+        "height": 1
+      },
+      "kind": "client"
+    },
+    {
+      "id": "l4-load-balancer",
+      "label": "L4 Load Balancer",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 41,
+        "width": 18,
+        "height": 1
+      },
+      "kind": "loadbalancer"
+    },
+    {
+      "id": "websocket-gateway-node",
+      "label": "WebSocket Gateway Node",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 64,
+        "width": 24,
+        "height": 1
+      },
+      "kind": "gateway"
+    },
+    {
+      "id": "stateless-backend-services",
+      "label": "Stateless Backend Services",
+      "shape": "rect",
+      "span": {
+        "row": 4,
+        "col": 63,
+        "width": 28,
+        "height": 1
+      },
+      "kind": "service"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "client-app",
+      "to": "l4-load-balancer",
+      "label": "Persistent WebSocket",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 0, "col": 13 },
+        { "row": 0, "col": 14 },
+        { "row": 0, "col": 15 },
+        { "row": 0, "col": 16 },
+        { "row": 0, "col": 17 },
+        { "row": 0, "col": 18 },
+        { "row": 0, "col": 19 },
+        { "row": 0, "col": 20 },
+        { "row": 0, "col": 21 },
+        { "row": 0, "col": 22 },
+        { "row": 0, "col": 23 },
+        { "row": 0, "col": 24 },
+        { "row": 0, "col": 25 },
+        { "row": 0, "col": 26 },
+        { "row": 0, "col": 27 },
+        { "row": 0, "col": 28 },
+        { "row": 0, "col": 29 },
+        { "row": 0, "col": 30 },
+        { "row": 0, "col": 31 },
+        { "row": 0, "col": 32 },
+        { "row": 0, "col": 33 },
+        { "row": 0, "col": 34 },
+        { "row": 0, "col": 35 },
+        { "row": 0, "col": 36 },
+        { "row": 0, "col": 37 },
+        { "row": 0, "col": 38 },
+        { "row": 0, "col": 39 }
+      ],
+      "labelSpan": {
+        "row": 0,
+        "col": 15,
+        "width": 22,
+        "height": 1
+      }
+    },
+    {
+      "id": "e2",
+      "from": "l4-load-balancer",
+      "to": "websocket-gateway-node",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 0, "col": 60 },
+        { "row": 0, "col": 61 },
+        { "row": 0, "col": 62 }
+      ]
+    },
+    {
+      "id": "e3",
+      "from": "websocket-gateway-node",
+      "to": "stateless-backend-services",
+      "label": "HTTP/gRPC",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 1, "col": 71 },
+        { "row": 2, "col": 71 },
+        { "row": 3, "col": 71 }
+      ],
+      "labelSpan": {
+        "row": 2,
+        "col": 55,
+        "width": 11,
+        "height": 1
+      }
+    },
+    {
+      "id": "e4",
+      "from": "stateless-backend-services",
+      "to": "websocket-gateway-node",
+      "label": "Redis Pub/Sub / Kafka",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 3, "col": 80 },
+        { "row": 2, "col": 80 },
+        { "row": 1, "col": 80 }
+      ],
+      "labelSpan": {
+        "row": 2,
+        "col": 82,
+        "width": 23,
+        "height": 1
+      }
+    }
+  ],
+  "groups": [],
+  "texts": [],
+  "warnings": [],
+  "confidence": 1,
+  "meta": {
+    "source": "parser",
+    "layoutHint": "flow",
+    "gridWidth": 105,
+    "gridHeight": 5
+  }
+}

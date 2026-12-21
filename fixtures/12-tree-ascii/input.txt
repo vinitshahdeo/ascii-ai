@@ -1,0 +1,6 @@
+Company
+|-- Engineering
+|   |-- Platform
+|   `-- Mobile
+`-- Sales
+    `-- EMEA

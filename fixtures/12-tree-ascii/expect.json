@@ -1,0 +1,20 @@
+{
+  "description": "ASCII tree with |-- and `--.",
+  "source": "synthetic",
+  "layoutHint": "tree",
+  "nodes": [
+    "Company",
+    "Engineering",
+    "Platform",
+    "Mobile",
+    "Sales",
+    "EMEA"
+  ],
+  "edges": [
+    "Company -- Engineering",
+    "Engineering -- Platform",
+    "Engineering -- Mobile",
+    "Company -- Sales",
+    "Sales -- EMEA"
+  ]
+}

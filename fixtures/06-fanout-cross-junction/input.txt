@@ -1,0 +1,3 @@
+                  ┌──▶ [App Server 1]
+[Load Balancer] ──┼──▶ [App Server 2]
+                  └──▶ [App Server 3]

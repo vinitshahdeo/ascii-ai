@@ -1,0 +1,6 @@
+[Order Service v2] --> [Pub-Sub Topic]
+        |
+        v
+[Read-Through Cache]
+
+Note: the user-facing API is versioned.

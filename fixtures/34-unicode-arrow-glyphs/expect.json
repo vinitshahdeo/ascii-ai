@@ -1,0 +1,15 @@
+{
+  "description": "Single-character arrows (→) between bracket and bare nodes.",
+  "source": "synthetic (Claude-style)",
+  "nodes": [
+    "User",
+    "Web App",
+    "API",
+    "PostgreSQL"
+  ],
+  "edges": [
+    "User -> Web App",
+    "Web App -> API",
+    "API -> PostgreSQL"
+  ]
+}

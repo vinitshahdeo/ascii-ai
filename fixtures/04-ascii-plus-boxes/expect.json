@@ -1,0 +1,15 @@
+{
+  "description": "ASCII +--+ boxes with -> and | v arrows.",
+  "source": "synthetic",
+  "nodes": [
+    "Client",
+    "Web Server",
+    "Database",
+    "Cache"
+  ],
+  "edges": [
+    "Client -> Web Server",
+    "Web Server -> Database",
+    "Web Server -> Cache"
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "nodes": [
+    {
+      "id": "user",
+      "label": "User",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 0,
+        "width": 6,
+        "height": 1
+      },
+      "kind": "client"
+    },
+    {
+      "id": "load-balancer",
+      "label": "Load Balancer",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 11,
+        "width": 15,
+        "height": 1
+      },
+      "kind": "loadbalancer"
+    },
+    {
+      "id": "feed-service",
+      "label": "Feed Service",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 31,
+        "width": 14,
+        "height": 1
+      },
+      "kind": "service"
+    },
+    {
+      "id": "feed-cache-redis",
+      "label": "Feed Cache (Redis)",
+      "shape": "rect",
+      "span": {
+        "row": 3,
+        "col": 30,
+        "width": 20,
+        "height": 1
+      },
+      "kind": "cache"
+    },
+    {
+      "id": "post-service",
+      "label": "Post Service",
+      "shape": "rect",
+      "span": {
+        "row": 6,
+        "col": 0,
+        "width": 14,
+        "height": 1
+      },
+      "kind": "service"
+    },
+    {
+      "id": "fanout-workers",
+      "label": "Fanout Workers",
+      "shape": "rect",
+      "span": {
+        "row": 6,
+        "col": 19,
+        "width": 16,
+        "height": 1
+      },
+      "kind": "worker"
+    },
+    {
+      "id": "posts-db",
+      "label": "Posts DB",
+      "shape": "rect",
+      "span": {
+        "row": 9,
+        "col": 2,
+        "width": 10,
+        "height": 1
+      },
+      "kind": "database"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "user",
+      "to": "load-balancer",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 0, "col": 7 },
+        { "row": 0, "col": 8 },
+        { "row": 0, "col": 9 }
+      ]
+    },
+    {
+      "id": "e2",
+      "from": "load-balancer",
+      "to": "feed-service",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 0, "col": 27 },
+        { "row": 0, "col": 28 },
+        { "row": 0, "col": 29 }
+      ]
+    },
+    {
+      "id": "e3",
+      "from": "feed-service",
+      "to": "feed-cache-redis",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 1, "col": 37 },
+        { "row": 2, "col": 37 }
+      ]
+    },
+    {
+      "id": "e4",
+      "from": "fanout-workers",
+      "to": "feed-cache-redis",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 6, "col": 36 },
+        { "row": 6, "col": 37 },
+        { "row": 5, "col": 37 },
+        { "row": 4, "col": 37 }
+      ]
+    },
+    {
+      "id": "e5",
+      "from": "post-service",
+      "to": "fanout-workers",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 6, "col": 15 },
+        { "row": 6, "col": 16 },
+        { "row": 6, "col": 17 }
+      ]
+    },
+    {
+      "id": "e6",
+      "from": "post-service",
+      "to": "posts-db",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 7, "col": 7 },
+        { "row": 8, "col": 7 }
+      ]
+    }
+  ],
+  "groups": [],
+  "texts": [],
+  "warnings": [],
+  "confidence": 1,
+  "meta": {
+    "source": "parser",
+    "layoutHint": "flow",
+    "gridWidth": 50,
+    "gridHeight": 10
+  }
+}

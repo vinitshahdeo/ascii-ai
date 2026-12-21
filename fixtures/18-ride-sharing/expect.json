@@ -1,0 +1,17 @@
+{
+  "description": "Ride sharing with labels above horizontal arrows and beside vertical ones.",
+  "source": "synthetic (Claude-style)",
+  "nodes": [
+    "Driver App",
+    "Location Service",
+    "Rider App",
+    "Matching Service",
+    "Trips DB"
+  ],
+  "edges": [
+    "Driver App -> Location Service : location",
+    "Location Service -> Matching Service : nearby drivers",
+    "Rider App -> Matching Service : request",
+    "Matching Service -> Trips DB"
+  ]
+}

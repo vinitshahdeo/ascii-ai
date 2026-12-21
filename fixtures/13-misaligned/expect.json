@@ -1,0 +1,13 @@
+{
+  "description": "Vertical line two columns outside the node above it, and a box with a ragged right border.",
+  "source": "synthetic",
+  "nodes": [
+    "Frontend App",
+    "API Server",
+    "Ingest API\n(Node.js)"
+  ],
+  "edges": [
+    "Frontend App -> API Server",
+    "API Server -> Ingest API\n(Node.js)"
+  ]
+}

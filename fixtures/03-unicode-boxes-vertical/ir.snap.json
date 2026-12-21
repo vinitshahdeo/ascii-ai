@@ -1,0 +1,111 @@
+{
+  "nodes": [
+    {
+      "id": "browser",
+      "label": "Browser",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 0,
+        "width": 15,
+        "height": 3
+      },
+      "kind": "client"
+    },
+    {
+      "id": "api-gateway",
+      "label": "API Gateway",
+      "shape": "rect",
+      "span": {
+        "row": 5,
+        "col": 0,
+        "width": 15,
+        "height": 3
+      },
+      "kind": "gateway"
+    },
+    {
+      "id": "auth-service",
+      "label": "Auth Service",
+      "shape": "rect",
+      "span": {
+        "row": 5,
+        "col": 21,
+        "width": 15,
+        "height": 3
+      },
+      "kind": "auth"
+    },
+    {
+      "id": "postgres",
+      "label": "Postgres",
+      "shape": "rect",
+      "span": {
+        "row": 10,
+        "col": 0,
+        "width": 15,
+        "height": 3
+      },
+      "kind": "database"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "browser",
+      "to": "api-gateway",
+      "label": "HTTPS",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 3, "col": 7 },
+        { "row": 4, "col": 7 }
+      ],
+      "labelSpan": {
+        "row": 3,
+        "col": 9,
+        "width": 5,
+        "height": 1
+      }
+    },
+    {
+      "id": "e2",
+      "from": "api-gateway",
+      "to": "auth-service",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 6, "col": 15 },
+        { "row": 6, "col": 16 },
+        { "row": 6, "col": 17 },
+        { "row": 6, "col": 18 },
+        { "row": 6, "col": 19 },
+        { "row": 6, "col": 20 }
+      ]
+    },
+    {
+      "id": "e3",
+      "from": "api-gateway",
+      "to": "postgres",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 8, "col": 7 },
+        { "row": 9, "col": 7 }
+      ]
+    }
+  ],
+  "groups": [],
+  "texts": [],
+  "warnings": [],
+  "confidence": 1,
+  "meta": {
+    "source": "parser",
+    "layoutHint": "flow",
+    "gridWidth": 36,
+    "gridHeight": 13
+  }
+}

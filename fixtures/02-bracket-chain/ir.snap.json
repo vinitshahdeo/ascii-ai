@@ -1,0 +1,78 @@
+{
+  "nodes": [
+    {
+      "id": "user",
+      "label": "User",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 0,
+        "width": 6,
+        "height": 1
+      },
+      "kind": "client"
+    },
+    {
+      "id": "api-server",
+      "label": "API Server",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 11,
+        "width": 12,
+        "height": 1
+      },
+      "kind": "service"
+    },
+    {
+      "id": "postgres-db",
+      "label": "Postgres DB",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 28,
+        "width": 13,
+        "height": 1
+      },
+      "kind": "database"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "user",
+      "to": "api-server",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 0, "col": 7 },
+        { "row": 0, "col": 8 },
+        { "row": 0, "col": 9 }
+      ]
+    },
+    {
+      "id": "e2",
+      "from": "api-server",
+      "to": "postgres-db",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 0, "col": 24 },
+        { "row": 0, "col": 25 },
+        { "row": 0, "col": 26 }
+      ]
+    }
+  ],
+  "groups": [],
+  "texts": [],
+  "warnings": [],
+  "confidence": 1,
+  "meta": {
+    "source": "parser",
+    "layoutHint": "flow",
+    "gridWidth": 41,
+    "gridHeight": 1
+  }
+}

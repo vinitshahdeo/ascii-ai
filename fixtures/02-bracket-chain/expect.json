@@ -1,0 +1,13 @@
+{
+  "description": "Inline bracket nodes chained with ASCII arrows.",
+  "source": "synthetic",
+  "nodes": [
+    "User",
+    "API Server",
+    "Postgres DB"
+  ],
+  "edges": [
+    "User -> API Server",
+    "API Server -> Postgres DB"
+  ]
+}

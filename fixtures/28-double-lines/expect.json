@@ -1,0 +1,16 @@
+{
+  "description": "Double-line boxes and connectors set the double style.",
+  "source": "synthetic",
+  "nodes": [
+    "Primary",
+    "Standby",
+    "Archive",
+    "Writer",
+    "Journal"
+  ],
+  "edges": [
+    "Primary -> Standby {double}",
+    "Primary -> Archive : WAL shipping {double}",
+    "Writer -> Journal {double}"
+  ]
+}

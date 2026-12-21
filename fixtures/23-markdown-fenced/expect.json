@@ -1,0 +1,16 @@
+{
+  "description": "A whole chat answer pasted in; only the fenced block is used.",
+  "source": "synthetic (ChatGPT-style)",
+  "nodes": [
+    "Web",
+    "API",
+    "DB"
+  ],
+  "edges": [
+    "Web -> API",
+    "API -> DB"
+  ],
+  "warningsInclude": [
+    "text outside it was ignored"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "description": "A horizontal line crosses a vertical one without joining it.",
+  "source": "synthetic",
+  "nodes": [
+    "Auth",
+    "Web",
+    "API",
+    "Users DB"
+  ],
+  "edges": [
+    "Web -> API",
+    "Auth -> Users DB"
+  ]
+}

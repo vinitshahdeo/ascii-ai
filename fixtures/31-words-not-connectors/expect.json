@@ -1,0 +1,16 @@
+{
+  "description": "Hyphens and v inside words are text, not connectors; a note stays as free text.",
+  "source": "synthetic",
+  "nodes": [
+    "Order Service v2",
+    "Pub-Sub Topic",
+    "Read-Through Cache"
+  ],
+  "edges": [
+    "Order Service v2 -> Pub-Sub Topic",
+    "Order Service v2 -> Read-Through Cache"
+  ],
+  "texts": [
+    "Note: the user-facing API is versioned."
+  ]
+}

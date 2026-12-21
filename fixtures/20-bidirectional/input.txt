@@ -1,0 +1,5 @@
+[Service A] <──────> [Service B]
+[Service A] <-> [Cache]
+┌─────────┐          ┌─────────┐
+│ Primary │◀────────▶│ Replica │
+└─────────┘          └─────────┘

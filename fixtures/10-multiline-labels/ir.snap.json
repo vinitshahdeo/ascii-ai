@@ -1,0 +1,58 @@
+{
+  "nodes": [
+    {
+      "id": "order-service-spring-boot-3-replicas",
+      "label": "Order Service\n(Spring Boot)\n3 replicas",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 0,
+        "width": 20,
+        "height": 5
+      },
+      "kind": "service"
+    },
+    {
+      "id": "payment-service-go-grpc",
+      "label": "Payment Service\n(Go, gRPC)",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 28,
+        "width": 20,
+        "height": 5
+      },
+      "kind": "service"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "order-service-spring-boot-3-replicas",
+      "to": "payment-service-go-grpc",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 2, "col": 20 },
+        { "row": 2, "col": 21 },
+        { "row": 2, "col": 22 },
+        { "row": 2, "col": 23 },
+        { "row": 2, "col": 24 },
+        { "row": 2, "col": 25 },
+        { "row": 2, "col": 26 },
+        { "row": 2, "col": 27 }
+      ]
+    }
+  ],
+  "groups": [],
+  "texts": [],
+  "warnings": [],
+  "confidence": 1,
+  "meta": {
+    "source": "parser",
+    "layoutHint": "flow",
+    "gridWidth": 48,
+    "gridHeight": 5
+  }
+}

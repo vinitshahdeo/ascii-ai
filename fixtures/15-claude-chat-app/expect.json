@@ -1,0 +1,17 @@
+{
+  "description": "Chat app in the Unicode box style Claude tends to use; labels above and beside lines.",
+  "source": "synthetic (Claude-style)",
+  "nodes": [
+    "Client",
+    "Chat Gateway",
+    "Push Service",
+    "Message Queue",
+    "Messages DB\n(Cassandra)"
+  ],
+  "edges": [
+    "Client <-> Chat Gateway : WebSocket",
+    "Chat Gateway -> Message Queue : publish",
+    "Message Queue -> Push Service : consume",
+    "Message Queue -> Messages DB\n(Cassandra)"
+  ]
+}

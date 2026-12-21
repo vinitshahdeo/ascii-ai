@@ -1,0 +1,126 @@
+{
+  "nodes": [
+    {
+      "id": "service-a",
+      "label": "Service A",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 0,
+        "width": 11,
+        "height": 1
+      },
+      "kind": "service"
+    },
+    {
+      "id": "service-b",
+      "label": "Service B",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 21,
+        "width": 11,
+        "height": 1
+      },
+      "kind": "service"
+    },
+    {
+      "id": "cache",
+      "label": "Cache",
+      "shape": "rect",
+      "span": {
+        "row": 1,
+        "col": 16,
+        "width": 7,
+        "height": 1
+      },
+      "kind": "cache"
+    },
+    {
+      "id": "primary",
+      "label": "Primary",
+      "shape": "rect",
+      "span": {
+        "row": 2,
+        "col": 0,
+        "width": 11,
+        "height": 3
+      }
+    },
+    {
+      "id": "replica",
+      "label": "Replica",
+      "shape": "rect",
+      "span": {
+        "row": 2,
+        "col": 21,
+        "width": 11,
+        "height": 3
+      },
+      "kind": "database"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "service-a",
+      "to": "service-b",
+      "arrowStart": true,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 0, "col": 12 },
+        { "row": 0, "col": 13 },
+        { "row": 0, "col": 14 },
+        { "row": 0, "col": 15 },
+        { "row": 0, "col": 16 },
+        { "row": 0, "col": 17 },
+        { "row": 0, "col": 18 },
+        { "row": 0, "col": 19 }
+      ]
+    },
+    {
+      "id": "e2",
+      "from": "service-a",
+      "to": "cache",
+      "arrowStart": true,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 1, "col": 12 },
+        { "row": 1, "col": 13 },
+        { "row": 1, "col": 14 }
+      ]
+    },
+    {
+      "id": "e3",
+      "from": "primary",
+      "to": "replica",
+      "arrowStart": true,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 3, "col": 11 },
+        { "row": 3, "col": 12 },
+        { "row": 3, "col": 13 },
+        { "row": 3, "col": 14 },
+        { "row": 3, "col": 15 },
+        { "row": 3, "col": 16 },
+        { "row": 3, "col": 17 },
+        { "row": 3, "col": 18 },
+        { "row": 3, "col": 19 },
+        { "row": 3, "col": 20 }
+      ]
+    }
+  ],
+  "groups": [],
+  "texts": [],
+  "warnings": [],
+  "confidence": 1,
+  "meta": {
+    "source": "parser",
+    "layoutHint": "flow",
+    "gridWidth": 32,
+    "gridHeight": 5
+  }
+}

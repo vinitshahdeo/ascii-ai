@@ -1,0 +1,15 @@
+{
+  "nodes": [],
+  "edges": [],
+  "groups": [],
+  "texts": [],
+  "warnings": [
+    "This looks like a table, not a diagram. Tables are not supported yet."
+  ],
+  "confidence": 0,
+  "meta": {
+    "source": "parser",
+    "gridWidth": 31,
+    "gridHeight": 4
+  }
+}

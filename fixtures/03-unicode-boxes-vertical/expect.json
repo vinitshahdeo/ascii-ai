@@ -1,0 +1,15 @@
+{
+  "description": "Unicode boxes, vertical arrows leaving box borders via ┬, side label.",
+  "source": "synthetic (Claude-style)",
+  "nodes": [
+    "Browser",
+    "API Gateway",
+    "Auth Service",
+    "Postgres"
+  ],
+  "edges": [
+    "Browser -> API Gateway : HTTPS",
+    "API Gateway -> Auth Service",
+    "API Gateway -> Postgres"
+  ]
+}

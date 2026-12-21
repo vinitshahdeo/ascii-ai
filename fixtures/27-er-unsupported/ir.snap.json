@@ -1,0 +1,15 @@
+{
+  "nodes": [],
+  "edges": [],
+  "groups": [],
+  "texts": [],
+  "warnings": [
+    "This looks like an ER diagram with crow's-foot notation. ER diagrams are not supported yet; boxes and plain arrows work best."
+  ],
+  "confidence": 0,
+  "meta": {
+    "source": "parser",
+    "gridWidth": 37,
+    "gridHeight": 2
+  }
+}

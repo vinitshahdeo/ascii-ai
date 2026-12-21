@@ -1,0 +1,16 @@
+{
+  "description": "Bidirectional arrows in Unicode and ASCII.",
+  "source": "synthetic",
+  "nodes": [
+    "Service A",
+    "Service B",
+    "Cache",
+    "Primary",
+    "Replica"
+  ],
+  "edges": [
+    "Service A <-> Service B",
+    "Service A <-> Cache",
+    "Primary <-> Replica"
+  ]
+}

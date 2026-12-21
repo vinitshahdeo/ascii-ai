@@ -1,0 +1,5 @@
+[Client App] ──(Persistent WebSocket)──> [L4 Load Balancer] ──> [WebSocket Gateway Node]
+                                                                       │        ▲
+                                                       (HTTP/gRPC)     │        │ (Redis Pub/Sub / Kafka)
+                                                                       ▼        │
+                                                               [Stateless Backend Services]

@@ -1,0 +1,169 @@
+{
+  "nodes": [
+    {
+      "id": "client",
+      "label": "Client",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 0,
+        "width": 12,
+        "height": 3
+      },
+      "kind": "client"
+    },
+    {
+      "id": "chat-gateway",
+      "label": "Chat Gateway",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 28,
+        "width": 19,
+        "height": 3
+      },
+      "kind": "gateway"
+    },
+    {
+      "id": "push-service",
+      "label": "Push Service",
+      "shape": "rect",
+      "span": {
+        "row": 5,
+        "col": 0,
+        "width": 16,
+        "height": 3
+      },
+      "kind": "service"
+    },
+    {
+      "id": "message-queue",
+      "label": "Message Queue",
+      "shape": "rect",
+      "span": {
+        "row": 5,
+        "col": 28,
+        "width": 19,
+        "height": 3
+      },
+      "kind": "queue"
+    },
+    {
+      "id": "messages-db-cassandra",
+      "label": "Messages DB\n(Cassandra)",
+      "shape": "rect",
+      "span": {
+        "row": 10,
+        "col": 28,
+        "width": 19,
+        "height": 4
+      },
+      "kind": "database"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "client",
+      "to": "chat-gateway",
+      "label": "WebSocket",
+      "arrowStart": true,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 1, "col": 12 },
+        { "row": 1, "col": 13 },
+        { "row": 1, "col": 14 },
+        { "row": 1, "col": 15 },
+        { "row": 1, "col": 16 },
+        { "row": 1, "col": 17 },
+        { "row": 1, "col": 18 },
+        { "row": 1, "col": 19 },
+        { "row": 1, "col": 20 },
+        { "row": 1, "col": 21 },
+        { "row": 1, "col": 22 },
+        { "row": 1, "col": 23 },
+        { "row": 1, "col": 24 },
+        { "row": 1, "col": 25 },
+        { "row": 1, "col": 26 },
+        { "row": 1, "col": 27 }
+      ],
+      "labelSpan": {
+        "row": 0,
+        "col": 15,
+        "width": 9,
+        "height": 1
+      }
+    },
+    {
+      "id": "e2",
+      "from": "chat-gateway",
+      "to": "message-queue",
+      "label": "publish",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 3, "col": 37 },
+        { "row": 4, "col": 37 }
+      ],
+      "labelSpan": {
+        "row": 3,
+        "col": 39,
+        "width": 7,
+        "height": 1
+      }
+    },
+    {
+      "id": "e3",
+      "from": "message-queue",
+      "to": "push-service",
+      "label": "consume",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 6, "col": 27 },
+        { "row": 6, "col": 26 },
+        { "row": 6, "col": 25 },
+        { "row": 6, "col": 24 },
+        { "row": 6, "col": 23 },
+        { "row": 6, "col": 22 },
+        { "row": 6, "col": 21 },
+        { "row": 6, "col": 20 },
+        { "row": 6, "col": 19 },
+        { "row": 6, "col": 18 },
+        { "row": 6, "col": 17 },
+        { "row": 6, "col": 16 }
+      ],
+      "labelSpan": {
+        "row": 5,
+        "col": 18,
+        "width": 7,
+        "height": 1
+      }
+    },
+    {
+      "id": "e4",
+      "from": "message-queue",
+      "to": "messages-db-cassandra",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 8, "col": 37 },
+        { "row": 9, "col": 37 }
+      ]
+    }
+  ],
+  "groups": [],
+  "texts": [],
+  "warnings": [],
+  "confidence": 1,
+  "meta": {
+    "source": "parser",
+    "layoutHint": "flow",
+    "gridWidth": 47,
+    "gridHeight": 14
+  }
+}

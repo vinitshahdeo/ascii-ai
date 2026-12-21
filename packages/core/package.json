@@ -1,0 +1,46 @@
+{
+  "name": "@ascii-ai/core",
+  "version": "0.1.0",
+  "description": "Turns ASCII diagrams written by LLMs into a structured, editable diagram IR.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "ascii-ai": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "cli": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "elkjs": "^0.12.2",
+    "lucide": "^1.94.0",
+    "roughjs": "^4.6.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@excalidraw/excalidraw": "^0.18.1",
+    "@types/node": "^26.6.12",
+    "@xmldom/xmldom": "^0.9.12",
+    "jsdom": "^31.3.0",
+    "mermaid": "^13",
+    "react": "^19",
+    "react-dom": "^19",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

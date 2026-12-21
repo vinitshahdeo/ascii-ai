@@ -1,0 +1,116 @@
+{
+  "nodes": [
+    {
+      "id": "service-a",
+      "label": "Service A",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 0,
+        "width": 11,
+        "height": 1
+      },
+      "kind": "service"
+    },
+    {
+      "id": "service-b",
+      "label": "Service B",
+      "shape": "rect",
+      "span": {
+        "row": 2,
+        "col": 0,
+        "width": 11,
+        "height": 1
+      },
+      "kind": "service"
+    },
+    {
+      "id": "kafka",
+      "label": "Kafka",
+      "shape": "rect",
+      "span": {
+        "row": 2,
+        "col": 19,
+        "width": 7,
+        "height": 1
+      },
+      "kind": "queue"
+    },
+    {
+      "id": "service-c",
+      "label": "Service C",
+      "shape": "rect",
+      "span": {
+        "row": 4,
+        "col": 0,
+        "width": 11,
+        "height": 1
+      },
+      "kind": "service"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "service-a",
+      "to": "kafka",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 0, "col": 12 },
+        { "row": 0, "col": 13 },
+        { "row": 0, "col": 14 },
+        { "row": 1, "col": 14 },
+        { "row": 2, "col": 14 },
+        { "row": 2, "col": 15 },
+        { "row": 2, "col": 16 },
+        { "row": 2, "col": 17 }
+      ]
+    },
+    {
+      "id": "e2",
+      "from": "service-b",
+      "to": "kafka",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 2, "col": 12 },
+        { "row": 2, "col": 13 },
+        { "row": 2, "col": 14 },
+        { "row": 2, "col": 15 },
+        { "row": 2, "col": 16 },
+        { "row": 2, "col": 17 }
+      ]
+    },
+    {
+      "id": "e3",
+      "from": "service-c",
+      "to": "kafka",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 4, "col": 12 },
+        { "row": 4, "col": 13 },
+        { "row": 4, "col": 14 },
+        { "row": 3, "col": 14 },
+        { "row": 2, "col": 14 },
+        { "row": 2, "col": 15 },
+        { "row": 2, "col": 16 },
+        { "row": 2, "col": 17 }
+      ]
+    }
+  ],
+  "groups": [],
+  "texts": [],
+  "warnings": [],
+  "confidence": 1,
+  "meta": {
+    "source": "parser",
+    "layoutHint": "flow",
+    "gridWidth": 26,
+    "gridHeight": 5
+  }
+}

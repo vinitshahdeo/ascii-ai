@@ -1,0 +1,97 @@
+{
+  "nodes": [
+    {
+      "id": "user",
+      "label": "User",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 0,
+        "width": 4,
+        "height": 1
+      },
+      "kind": "client"
+    },
+    {
+      "id": "web-app",
+      "label": "Web App",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 7,
+        "width": 9,
+        "height": 1
+      },
+      "kind": "client"
+    },
+    {
+      "id": "api",
+      "label": "API",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 19,
+        "width": 5,
+        "height": 1
+      },
+      "kind": "service"
+    },
+    {
+      "id": "postgresql",
+      "label": "PostgreSQL",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 27,
+        "width": 10,
+        "height": 1
+      },
+      "kind": "database"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "user",
+      "to": "web-app",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 0, "col": 5 }
+      ]
+    },
+    {
+      "id": "e2",
+      "from": "web-app",
+      "to": "api",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 0, "col": 17 }
+      ]
+    },
+    {
+      "id": "e3",
+      "from": "api",
+      "to": "postgresql",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 0, "col": 25 }
+      ]
+    }
+  ],
+  "groups": [],
+  "texts": [],
+  "warnings": [],
+  "confidence": 1,
+  "meta": {
+    "source": "parser",
+    "layoutHint": "flow",
+    "gridWidth": 37,
+    "gridHeight": 1
+  }
+}

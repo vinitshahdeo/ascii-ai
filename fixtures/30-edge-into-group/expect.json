@@ -1,0 +1,18 @@
+{
+  "description": "An arrow that ends on a group border targets the group.",
+  "source": "synthetic",
+  "nodes": [
+    "Ingress",
+    "Pod A",
+    "Pod B"
+  ],
+  "groups": {
+    "Kubernetes Cluster": [
+      "Pod A",
+      "Pod B"
+    ]
+  },
+  "edges": [
+    "Ingress -> Kubernetes Cluster"
+  ]
+}

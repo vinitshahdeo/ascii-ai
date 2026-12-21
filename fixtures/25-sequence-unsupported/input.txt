@@ -1,0 +1,7 @@
+Client            Server            Database
+  |                  |                  |
+  |---- request ---->|                  |
+  |                  |----- query ----->|
+  |                  |<---- rows -------|
+  |<--- response ----|                  |
+  |                  |                  |

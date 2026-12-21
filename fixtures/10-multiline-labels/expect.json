@@ -1,0 +1,11 @@
+{
+  "description": "Multi-line box labels.",
+  "source": "synthetic",
+  "nodes": [
+    "Order Service\n(Spring Boot)\n3 replicas",
+    "Payment Service\n(Go, gRPC)"
+  ],
+  "edges": [
+    "Order Service\n(Spring Boot)\n3 replicas -> Payment Service\n(Go, gRPC)"
+  ]
+}

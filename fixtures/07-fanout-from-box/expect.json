@@ -1,0 +1,15 @@
+{
+  "description": "Fan-out from a box border ┬ through ┌ ┼ ┐.",
+  "source": "synthetic",
+  "nodes": [
+    "Router",
+    "Orders",
+    "Payments",
+    "Users"
+  ],
+  "edges": [
+    "Router -> Orders",
+    "Router -> Payments",
+    "Router -> Users"
+  ]
+}

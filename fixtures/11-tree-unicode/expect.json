@@ -1,0 +1,24 @@
+{
+  "description": "Unicode tree becomes a top-down hierarchy.",
+  "source": "synthetic",
+  "layoutHint": "tree",
+  "nodes": [
+    "my-app/",
+    "src/",
+    "index.ts",
+    "routes/",
+    "users.ts",
+    "db.ts",
+    "package.json",
+    "README.md"
+  ],
+  "edges": [
+    "my-app/ -- src/",
+    "src/ -- index.ts",
+    "src/ -- routes/",
+    "routes/ -- users.ts",
+    "src/ -- db.ts",
+    "my-app/ -- package.json",
+    "my-app/ -- README.md"
+  ]
+}

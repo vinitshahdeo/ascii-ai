@@ -1,0 +1,15 @@
+{
+  "nodes": [],
+  "edges": [],
+  "groups": [],
+  "texts": [],
+  "warnings": [
+    "This looks like a sequence diagram (lifelines with messages between them). Sequence diagrams are not supported yet; try asking the AI for a Mermaid sequenceDiagram instead."
+  ],
+  "confidence": 0,
+  "meta": {
+    "source": "parser",
+    "gridWidth": 44,
+    "gridHeight": 7
+  }
+}

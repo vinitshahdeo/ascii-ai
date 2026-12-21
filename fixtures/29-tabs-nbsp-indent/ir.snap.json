@@ -1,0 +1,74 @@
+{
+  "nodes": [
+    {
+      "id": "ingest",
+      "label": "Ingest",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 0,
+        "width": 8,
+        "height": 1
+      }
+    },
+    {
+      "id": "parser",
+      "label": "Parser",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 16,
+        "width": 8,
+        "height": 1
+      }
+    },
+    {
+      "id": "store",
+      "label": "Store",
+      "shape": "rect",
+      "span": {
+        "row": 3,
+        "col": 16,
+        "width": 7,
+        "height": 1
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "ingest",
+      "to": "parser",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 0, "col": 12 },
+        { "row": 0, "col": 13 },
+        { "row": 0, "col": 14 }
+      ]
+    },
+    {
+      "id": "e2",
+      "from": "parser",
+      "to": "store",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 1, "col": 19 },
+        { "row": 2, "col": 19 }
+      ]
+    }
+  ],
+  "groups": [],
+  "texts": [],
+  "warnings": [],
+  "confidence": 1,
+  "meta": {
+    "source": "parser",
+    "layoutHint": "flow",
+    "gridWidth": 24,
+    "gridHeight": 4
+  }
+}

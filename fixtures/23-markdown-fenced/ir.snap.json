@@ -1,0 +1,79 @@
+{
+  "nodes": [
+    {
+      "id": "web",
+      "label": "Web",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 0,
+        "width": 5,
+        "height": 1
+      }
+    },
+    {
+      "id": "api",
+      "label": "API",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 10,
+        "width": 5,
+        "height": 1
+      },
+      "kind": "service"
+    },
+    {
+      "id": "db",
+      "label": "DB",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 20,
+        "width": 4,
+        "height": 1
+      },
+      "kind": "database"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "web",
+      "to": "api",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 0, "col": 6 },
+        { "row": 0, "col": 7 },
+        { "row": 0, "col": 8 }
+      ]
+    },
+    {
+      "id": "e2",
+      "from": "api",
+      "to": "db",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 0, "col": 16 },
+        { "row": 0, "col": 17 },
+        { "row": 0, "col": 18 }
+      ]
+    }
+  ],
+  "groups": [],
+  "texts": [],
+  "warnings": [
+    "Used the most diagram-like code block; text outside it was ignored."
+  ],
+  "confidence": 1,
+  "meta": {
+    "source": "parser",
+    "layoutHint": "flow",
+    "gridWidth": 24,
+    "gridHeight": 1
+  }
+}

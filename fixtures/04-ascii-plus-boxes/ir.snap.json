@@ -1,0 +1,106 @@
+{
+  "nodes": [
+    {
+      "id": "client",
+      "label": "Client",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 0,
+        "width": 12,
+        "height": 3
+      },
+      "kind": "client"
+    },
+    {
+      "id": "web-server",
+      "label": "Web Server",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 19,
+        "width": 15,
+        "height": 3
+      },
+      "kind": "service"
+    },
+    {
+      "id": "database",
+      "label": "Database",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 41,
+        "width": 12,
+        "height": 3
+      },
+      "kind": "database"
+    },
+    {
+      "id": "cache",
+      "label": "Cache",
+      "shape": "rect",
+      "span": {
+        "row": 5,
+        "col": 19,
+        "width": 15,
+        "height": 3
+      },
+      "kind": "cache"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "client",
+      "to": "web-server",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 1, "col": 13 },
+        { "row": 1, "col": 14 },
+        { "row": 1, "col": 15 },
+        { "row": 1, "col": 16 },
+        { "row": 1, "col": 17 }
+      ]
+    },
+    {
+      "id": "e2",
+      "from": "web-server",
+      "to": "database",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 1, "col": 35 },
+        { "row": 1, "col": 36 },
+        { "row": 1, "col": 37 },
+        { "row": 1, "col": 38 },
+        { "row": 1, "col": 39 }
+      ]
+    },
+    {
+      "id": "e3",
+      "from": "web-server",
+      "to": "cache",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 3, "col": 26 },
+        { "row": 4, "col": 26 }
+      ]
+    }
+  ],
+  "groups": [],
+  "texts": [],
+  "warnings": [],
+  "confidence": 1,
+  "meta": {
+    "source": "parser",
+    "layoutHint": "flow",
+    "gridWidth": 53,
+    "gridHeight": 8
+  }
+}

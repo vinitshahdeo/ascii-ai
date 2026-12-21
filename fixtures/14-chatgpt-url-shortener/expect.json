@@ -1,0 +1,19 @@
+{
+  "description": "URL shortener in the ASCII box style ChatGPT tends to use.",
+  "source": "synthetic (ChatGPT-style)",
+  "nodes": [
+    "Client",
+    "Load Balancer",
+    "API Servers",
+    "Cache (Redis)",
+    "Database\n(NoSQL/KV)",
+    "ID Generator\n(Snowflake)"
+  ],
+  "edges": [
+    "Client -> Load Balancer",
+    "Load Balancer -> API Servers",
+    "API Servers -> Cache (Redis)",
+    "API Servers -> Database\n(NoSQL/KV)",
+    "ID Generator\n(Snowflake) -> Database\n(NoSQL/KV)"
+  ]
+}

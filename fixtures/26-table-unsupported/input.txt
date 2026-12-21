@@ -1,0 +1,4 @@
+| Component | Purpose         |
+|-----------|-----------------|
+| Redis     | Caching         |
+| Postgres  | Source of truth |

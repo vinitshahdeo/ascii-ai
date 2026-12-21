@@ -1,0 +1,17 @@
+{
+  "description": "Parenthesised labels on and beside ASCII arrows.",
+  "source": "synthetic (ChatGPT-style)",
+  "nodes": [
+    "Client",
+    "API Gateway",
+    "Rate Limiter",
+    "Redis Counter",
+    "Backend Service"
+  ],
+  "edges": [
+    "Client -> API Gateway : request",
+    "API Gateway -> Rate Limiter : check quota",
+    "API Gateway -> Backend Service : allowed",
+    "Rate Limiter -> Redis Counter"
+  ]
+}

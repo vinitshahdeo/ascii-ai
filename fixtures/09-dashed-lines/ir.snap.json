@@ -1,0 +1,159 @@
+{
+  "nodes": [
+    {
+      "id": "web-app",
+      "label": "Web App",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 0,
+        "width": 9,
+        "height": 1
+      },
+      "kind": "client"
+    },
+    {
+      "id": "analytics",
+      "label": "Analytics",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 16,
+        "width": 11,
+        "height": 1
+      }
+    },
+    {
+      "id": "logger",
+      "label": "Logger",
+      "shape": "rect",
+      "span": {
+        "row": 1,
+        "col": 17,
+        "width": 8,
+        "height": 1
+      }
+    },
+    {
+      "id": "worker",
+      "label": "Worker",
+      "shape": "rect",
+      "span": {
+        "row": 2,
+        "col": 0,
+        "width": 8,
+        "height": 1
+      },
+      "kind": "worker"
+    },
+    {
+      "id": "metrics",
+      "label": "Metrics",
+      "shape": "rect",
+      "span": {
+        "row": 2,
+        "col": 16,
+        "width": 9,
+        "height": 1
+      },
+      "kind": "monitoring"
+    },
+    {
+      "id": "cron",
+      "label": "Cron",
+      "shape": "rect",
+      "span": {
+        "row": 3,
+        "col": 0,
+        "width": 6,
+        "height": 1
+      },
+      "kind": "worker"
+    },
+    {
+      "id": "reports",
+      "label": "Reports",
+      "shape": "rect",
+      "span": {
+        "row": 3,
+        "col": 14,
+        "width": 9,
+        "height": 1
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "web-app",
+      "to": "analytics",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "dashed",
+      "path": [
+        { "row": 0, "col": 10 },
+        { "row": 0, "col": 11 },
+        { "row": 0, "col": 12 },
+        { "row": 0, "col": 13 },
+        { "row": 0, "col": 14 }
+      ]
+    },
+    {
+      "id": "e2",
+      "from": "web-app",
+      "to": "logger",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "dashed",
+      "path": [
+        { "row": 1, "col": 10 },
+        { "row": 1, "col": 11 },
+        { "row": 1, "col": 12 },
+        { "row": 1, "col": 13 },
+        { "row": 1, "col": 14 },
+        { "row": 1, "col": 15 }
+      ]
+    },
+    {
+      "id": "e3",
+      "from": "worker",
+      "to": "metrics",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "dashed",
+      "path": [
+        { "row": 2, "col": 10 },
+        { "row": 2, "col": 11 },
+        { "row": 2, "col": 12 },
+        { "row": 2, "col": 13 },
+        { "row": 2, "col": 14 }
+      ]
+    },
+    {
+      "id": "e4",
+      "from": "cron",
+      "to": "reports",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "dashed",
+      "path": [
+        { "row": 3, "col": 7 },
+        { "row": 3, "col": 8 },
+        { "row": 3, "col": 9 },
+        { "row": 3, "col": 10 },
+        { "row": 3, "col": 11 },
+        { "row": 3, "col": 12 }
+      ]
+    }
+  ],
+  "groups": [],
+  "texts": [],
+  "warnings": [],
+  "confidence": 1,
+  "meta": {
+    "source": "parser",
+    "layoutHint": "flow",
+    "gridWidth": 27,
+    "gridHeight": 4
+  }
+}

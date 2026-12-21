@@ -1,0 +1,152 @@
+{
+  "nodes": [
+    {
+      "id": "company",
+      "label": "Company",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 0,
+        "width": 7,
+        "height": 1
+      }
+    },
+    {
+      "id": "engineering",
+      "label": "Engineering",
+      "shape": "rect",
+      "span": {
+        "row": 1,
+        "col": 4,
+        "width": 11,
+        "height": 1
+      }
+    },
+    {
+      "id": "platform",
+      "label": "Platform",
+      "shape": "rect",
+      "span": {
+        "row": 2,
+        "col": 8,
+        "width": 8,
+        "height": 1
+      }
+    },
+    {
+      "id": "mobile",
+      "label": "Mobile",
+      "shape": "rect",
+      "kind": "client",
+      "span": {
+        "row": 3,
+        "col": 8,
+        "width": 6,
+        "height": 1
+      }
+    },
+    {
+      "id": "sales",
+      "label": "Sales",
+      "shape": "rect",
+      "span": {
+        "row": 4,
+        "col": 4,
+        "width": 5,
+        "height": 1
+      }
+    },
+    {
+      "id": "emea",
+      "label": "EMEA",
+      "shape": "rect",
+      "span": {
+        "row": 5,
+        "col": 8,
+        "width": 4,
+        "height": 1
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "company",
+      "to": "engineering",
+      "arrowStart": false,
+      "arrowEnd": false,
+      "style": "solid",
+      "path": [
+        { "row": 1, "col": 0 },
+        { "row": 1, "col": 1 },
+        { "row": 1, "col": 2 }
+      ]
+    },
+    {
+      "id": "e2",
+      "from": "engineering",
+      "to": "platform",
+      "arrowStart": false,
+      "arrowEnd": false,
+      "style": "solid",
+      "path": [
+        { "row": 2, "col": 4 },
+        { "row": 2, "col": 5 },
+        { "row": 2, "col": 6 }
+      ]
+    },
+    {
+      "id": "e3",
+      "from": "engineering",
+      "to": "mobile",
+      "arrowStart": false,
+      "arrowEnd": false,
+      "style": "solid",
+      "path": [
+        { "row": 2, "col": 4 },
+        { "row": 3, "col": 4 },
+        { "row": 3, "col": 5 },
+        { "row": 3, "col": 6 }
+      ]
+    },
+    {
+      "id": "e4",
+      "from": "company",
+      "to": "sales",
+      "arrowStart": false,
+      "arrowEnd": false,
+      "style": "solid",
+      "path": [
+        { "row": 1, "col": 0 },
+        { "row": 2, "col": 0 },
+        { "row": 3, "col": 0 },
+        { "row": 4, "col": 0 },
+        { "row": 4, "col": 1 },
+        { "row": 4, "col": 2 }
+      ]
+    },
+    {
+      "id": "e5",
+      "from": "sales",
+      "to": "emea",
+      "arrowStart": false,
+      "arrowEnd": false,
+      "style": "solid",
+      "path": [
+        { "row": 5, "col": 4 },
+        { "row": 5, "col": 5 },
+        { "row": 5, "col": 6 }
+      ]
+    }
+  ],
+  "groups": [],
+  "texts": [],
+  "warnings": [],
+  "confidence": 1,
+  "meta": {
+    "source": "parser",
+    "gridWidth": 16,
+    "gridHeight": 6,
+    "layoutHint": "tree"
+  }
+}

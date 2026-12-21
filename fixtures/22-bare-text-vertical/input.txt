@@ -1,0 +1,7 @@
+Mobile Client
+      |
+      v
+ API Gateway
+      |
+      v
+ Order Service

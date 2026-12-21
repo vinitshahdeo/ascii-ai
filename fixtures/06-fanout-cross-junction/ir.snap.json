@@ -1,0 +1,114 @@
+{
+  "nodes": [
+    {
+      "id": "app-server-1",
+      "label": "App Server 1",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 23,
+        "width": 14,
+        "height": 1
+      },
+      "kind": "service"
+    },
+    {
+      "id": "load-balancer",
+      "label": "Load Balancer",
+      "shape": "rect",
+      "span": {
+        "row": 1,
+        "col": 0,
+        "width": 15,
+        "height": 1
+      },
+      "kind": "loadbalancer"
+    },
+    {
+      "id": "app-server-2",
+      "label": "App Server 2",
+      "shape": "rect",
+      "span": {
+        "row": 1,
+        "col": 23,
+        "width": 14,
+        "height": 1
+      },
+      "kind": "service"
+    },
+    {
+      "id": "app-server-3",
+      "label": "App Server 3",
+      "shape": "rect",
+      "span": {
+        "row": 2,
+        "col": 23,
+        "width": 14,
+        "height": 1
+      },
+      "kind": "service"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "load-balancer",
+      "to": "app-server-1",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 1, "col": 16 },
+        { "row": 1, "col": 17 },
+        { "row": 1, "col": 18 },
+        { "row": 0, "col": 18 },
+        { "row": 0, "col": 19 },
+        { "row": 0, "col": 20 },
+        { "row": 0, "col": 21 }
+      ]
+    },
+    {
+      "id": "e2",
+      "from": "load-balancer",
+      "to": "app-server-2",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 1, "col": 16 },
+        { "row": 1, "col": 17 },
+        { "row": 1, "col": 18 },
+        { "row": 1, "col": 19 },
+        { "row": 1, "col": 20 },
+        { "row": 1, "col": 21 }
+      ]
+    },
+    {
+      "id": "e3",
+      "from": "load-balancer",
+      "to": "app-server-3",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 1, "col": 16 },
+        { "row": 1, "col": 17 },
+        { "row": 1, "col": 18 },
+        { "row": 2, "col": 18 },
+        { "row": 2, "col": 19 },
+        { "row": 2, "col": 20 },
+        { "row": 2, "col": 21 }
+      ]
+    }
+  ],
+  "groups": [],
+  "texts": [],
+  "warnings": [],
+  "confidence": 1,
+  "meta": {
+    "source": "parser",
+    "layoutHint": "flow",
+    "gridWidth": 37,
+    "gridHeight": 3
+  }
+}

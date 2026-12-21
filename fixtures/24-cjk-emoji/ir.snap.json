@@ -1,0 +1,53 @@
+{
+  "nodes": [
+    {
+      "id": "node",
+      "label": "用户端",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 0,
+        "width": 12,
+        "height": 3
+      }
+    },
+    {
+      "id": "api",
+      "label": "🚀 API 服务",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 18,
+        "width": 16,
+        "height": 3
+      },
+      "kind": "service"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "node",
+      "to": "api",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 1, "col": 13 },
+        { "row": 1, "col": 14 },
+        { "row": 1, "col": 15 },
+        { "row": 1, "col": 16 }
+      ]
+    }
+  ],
+  "groups": [],
+  "texts": [],
+  "warnings": [],
+  "confidence": 1,
+  "meta": {
+    "source": "parser",
+    "layoutHint": "flow",
+    "gridWidth": 34,
+    "gridHeight": 3
+  }
+}

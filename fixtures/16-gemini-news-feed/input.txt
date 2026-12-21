@@ -1,0 +1,10 @@
+[User] --> [Load Balancer] --> [Feed Service]
+                                     |
+                                     v
+                              [Feed Cache (Redis)]
+                                     ^
+                                     |
+[Post Service] --> [Fanout Workers] -+
+       |
+       v
+  [Posts DB]

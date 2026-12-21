@@ -1,0 +1,13 @@
+{
+  "description": "Tabs, a non-breaking space, a zero-width space and common indentation.",
+  "source": "synthetic",
+  "nodes": [
+    "Ingest",
+    "Parser",
+    "Store"
+  ],
+  "edges": [
+    "Ingest -> Parser",
+    "Parser -> Store"
+  ]
+}

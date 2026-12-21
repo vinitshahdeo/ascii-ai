@@ -1,0 +1,1 @@
+Browser -> CDN -> Load Balancer -> Web Server

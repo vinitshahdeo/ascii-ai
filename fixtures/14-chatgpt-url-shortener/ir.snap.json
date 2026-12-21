@@ -1,0 +1,156 @@
+{
+  "nodes": [
+    {
+      "id": "client",
+      "label": "Client",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 0,
+        "width": 21,
+        "height": 3
+      },
+      "kind": "client"
+    },
+    {
+      "id": "load-balancer",
+      "label": "Load Balancer",
+      "shape": "rect",
+      "span": {
+        "row": 5,
+        "col": 0,
+        "width": 21,
+        "height": 3
+      },
+      "kind": "loadbalancer"
+    },
+    {
+      "id": "api-servers",
+      "label": "API Servers",
+      "shape": "rect",
+      "span": {
+        "row": 10,
+        "col": 0,
+        "width": 21,
+        "height": 3
+      },
+      "kind": "service"
+    },
+    {
+      "id": "cache-redis",
+      "label": "Cache (Redis)",
+      "shape": "rect",
+      "span": {
+        "row": 10,
+        "col": 29,
+        "width": 20,
+        "height": 3
+      },
+      "kind": "cache"
+    },
+    {
+      "id": "database-nosql-kv",
+      "label": "Database\n(NoSQL/KV)",
+      "shape": "rect",
+      "span": {
+        "row": 15,
+        "col": 0,
+        "width": 21,
+        "height": 4
+      },
+      "kind": "database"
+    },
+    {
+      "id": "id-generator-snowflake",
+      "label": "ID Generator\n(Snowflake)",
+      "shape": "rect",
+      "span": {
+        "row": 15,
+        "col": 29,
+        "width": 20,
+        "height": 4
+      },
+      "kind": "database"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "client",
+      "to": "load-balancer",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 3, "col": 10 },
+        { "row": 4, "col": 10 }
+      ]
+    },
+    {
+      "id": "e2",
+      "from": "load-balancer",
+      "to": "api-servers",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 8, "col": 10 },
+        { "row": 9, "col": 10 }
+      ]
+    },
+    {
+      "id": "e3",
+      "from": "api-servers",
+      "to": "cache-redis",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 11, "col": 22 },
+        { "row": 11, "col": 23 },
+        { "row": 11, "col": 24 },
+        { "row": 11, "col": 25 },
+        { "row": 11, "col": 26 },
+        { "row": 11, "col": 27 }
+      ]
+    },
+    {
+      "id": "e4",
+      "from": "api-servers",
+      "to": "database-nosql-kv",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 13, "col": 10 },
+        { "row": 14, "col": 10 }
+      ]
+    },
+    {
+      "id": "e5",
+      "from": "id-generator-snowflake",
+      "to": "database-nosql-kv",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 16, "col": 27 },
+        { "row": 16, "col": 26 },
+        { "row": 16, "col": 25 },
+        { "row": 16, "col": 24 },
+        { "row": 16, "col": 23 },
+        { "row": 16, "col": 22 }
+      ]
+    }
+  ],
+  "groups": [],
+  "texts": [],
+  "warnings": [],
+  "confidence": 1,
+  "meta": {
+    "source": "parser",
+    "layoutHint": "flow",
+    "gridWidth": 49,
+    "gridHeight": 19
+  }
+}

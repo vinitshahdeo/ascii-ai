@@ -1,0 +1,11 @@
+{
+  "description": "CJK and emoji take two columns; boxes must still close.",
+  "source": "synthetic",
+  "nodes": [
+    "用户端",
+    "🚀 API 服务"
+  ],
+  "edges": [
+    "用户端 -> 🚀 API 服务"
+  ]
+}

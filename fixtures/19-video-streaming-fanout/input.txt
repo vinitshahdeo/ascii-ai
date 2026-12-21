@@ -1,0 +1,9 @@
+[Uploader] ---> [Upload Service] ---> [Transcoder Queue]
+                                              |
+                                              v
+                                      [Transcoding Workers]
+                                              |
+                          +-------------------+-------------------+
+                          |                   |                   |
+                          v                   v                   v
+                     [S3 1080p]          [S3 720p]           [S3 480p]

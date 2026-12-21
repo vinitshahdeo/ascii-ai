@@ -1,0 +1,97 @@
+{
+  "nodes": [
+    {
+      "id": "auth",
+      "label": "Auth",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 8,
+        "width": 6,
+        "height": 1
+      },
+      "kind": "auth"
+    },
+    {
+      "id": "web",
+      "label": "Web",
+      "shape": "rect",
+      "span": {
+        "row": 2,
+        "col": 0,
+        "width": 5,
+        "height": 1
+      }
+    },
+    {
+      "id": "api",
+      "label": "API",
+      "shape": "rect",
+      "span": {
+        "row": 2,
+        "col": 17,
+        "width": 5,
+        "height": 1
+      },
+      "kind": "service"
+    },
+    {
+      "id": "users-db",
+      "label": "Users DB",
+      "shape": "rect",
+      "span": {
+        "row": 5,
+        "col": 6,
+        "width": 10,
+        "height": 1
+      },
+      "kind": "database"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "auth",
+      "to": "users-db",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 1, "col": 10 },
+        { "row": 2, "col": 10 },
+        { "row": 3, "col": 10 },
+        { "row": 4, "col": 10 }
+      ]
+    },
+    {
+      "id": "e2",
+      "from": "web",
+      "to": "api",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 2, "col": 6 },
+        { "row": 2, "col": 7 },
+        { "row": 2, "col": 8 },
+        { "row": 2, "col": 9 },
+        { "row": 2, "col": 10 },
+        { "row": 2, "col": 11 },
+        { "row": 2, "col": 12 },
+        { "row": 2, "col": 13 },
+        { "row": 2, "col": 14 },
+        { "row": 2, "col": 15 }
+      ]
+    }
+  ],
+  "groups": [],
+  "texts": [],
+  "warnings": [],
+  "confidence": 1,
+  "meta": {
+    "source": "parser",
+    "layoutHint": "flow",
+    "gridWidth": 22,
+    "gridHeight": 6
+  }
+}

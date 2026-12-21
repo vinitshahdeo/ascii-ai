@@ -1,0 +1,19 @@
+{
+  "description": "Dashed and dotted connectors; repeated [Web App] merges into one node.",
+  "source": "synthetic",
+  "nodes": [
+    "Web App",
+    "Analytics",
+    "Logger",
+    "Worker",
+    "Metrics",
+    "Cron",
+    "Reports"
+  ],
+  "edges": [
+    "Web App -> Analytics {dashed}",
+    "Web App -> Logger {dashed}",
+    "Worker -> Metrics {dashed}",
+    "Cron -> Reports {dashed}"
+  ]
+}

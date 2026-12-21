@@ -1,0 +1,76 @@
+{
+  "nodes": [
+    {
+      "id": "frontend-app",
+      "label": "Frontend App",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 0,
+        "width": 14,
+        "height": 1
+      },
+      "kind": "client"
+    },
+    {
+      "id": "api-server",
+      "label": "API Server",
+      "shape": "rect",
+      "span": {
+        "row": 3,
+        "col": 5,
+        "width": 12,
+        "height": 1
+      },
+      "kind": "service"
+    },
+    {
+      "id": "ingest-api-node-js",
+      "label": "Ingest API\n(Node.js)",
+      "shape": "rect",
+      "span": {
+        "row": 6,
+        "col": 0,
+        "width": 14,
+        "height": 4
+      },
+      "kind": "service"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "frontend-app",
+      "to": "api-server",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 1, "col": 15 },
+        { "row": 2, "col": 15 }
+      ]
+    },
+    {
+      "id": "e2",
+      "from": "api-server",
+      "to": "ingest-api-node-js",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 4, "col": 10 },
+        { "row": 5, "col": 10 }
+      ]
+    }
+  ],
+  "groups": [],
+  "texts": [],
+  "warnings": [],
+  "confidence": 1,
+  "meta": {
+    "source": "parser",
+    "layoutHint": "flow",
+    "gridWidth": 17,
+    "gridHeight": 10
+  }
+}

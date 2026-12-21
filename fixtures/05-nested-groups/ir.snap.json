@@ -1,0 +1,103 @@
+{
+  "nodes": [
+    {
+      "id": "s3",
+      "label": "S3",
+      "shape": "rect",
+      "span": {
+        "row": 3,
+        "col": 45,
+        "width": 11,
+        "height": 3
+      },
+      "kind": "storage",
+      "groupId": "group-aws-region"
+    },
+    {
+      "id": "web-server",
+      "label": "Web Server",
+      "shape": "rect",
+      "span": {
+        "row": 4,
+        "col": 7,
+        "width": 12,
+        "height": 1
+      },
+      "kind": "service",
+      "groupId": "group-vpc"
+    },
+    {
+      "id": "app-server",
+      "label": "App Server",
+      "shape": "rect",
+      "span": {
+        "row": 4,
+        "col": 25,
+        "width": 12,
+        "height": 1
+      },
+      "kind": "service",
+      "groupId": "group-vpc"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "web-server",
+      "to": "app-server",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 4, "col": 20 },
+        { "row": 4, "col": 21 },
+        { "row": 4, "col": 22 },
+        { "row": 4, "col": 23 }
+      ]
+    },
+    {
+      "id": "e2",
+      "from": "group-vpc",
+      "to": "s3",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 4, "col": 42 },
+        { "row": 4, "col": 43 },
+        { "row": 4, "col": 44 }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "group-aws-region",
+      "label": "AWS Region",
+      "span": {
+        "row": 0,
+        "col": 0,
+        "width": 60,
+        "height": 9
+      }
+    },
+    {
+      "id": "group-vpc",
+      "label": "VPC",
+      "span": {
+        "row": 2,
+        "col": 3,
+        "width": 39,
+        "height": 5
+      }
+    }
+  ],
+  "texts": [],
+  "warnings": [],
+  "confidence": 1,
+  "meta": {
+    "source": "parser",
+    "layoutHint": "flow",
+    "gridWidth": 60,
+    "gridHeight": 9
+  }
+}

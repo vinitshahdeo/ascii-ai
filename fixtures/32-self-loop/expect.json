@@ -1,0 +1,10 @@
+{
+  "description": "A line that leaves and re-enters the same box.",
+  "source": "synthetic",
+  "nodes": [
+    "Worker"
+  ],
+  "edges": [
+    "Worker -> Worker : retry"
+  ]
+}

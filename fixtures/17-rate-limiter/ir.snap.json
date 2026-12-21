@@ -1,0 +1,173 @@
+{
+  "nodes": [
+    {
+      "id": "client",
+      "label": "Client",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 0,
+        "width": 8,
+        "height": 1
+      },
+      "kind": "client"
+    },
+    {
+      "id": "api-gateway",
+      "label": "API Gateway",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 24,
+        "width": 13,
+        "height": 1
+      },
+      "kind": "gateway"
+    },
+    {
+      "id": "rate-limiter",
+      "label": "Rate Limiter",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 57,
+        "width": 14,
+        "height": 1
+      }
+    },
+    {
+      "id": "redis-counter",
+      "label": "Redis Counter",
+      "shape": "rect",
+      "span": {
+        "row": 3,
+        "col": 55,
+        "width": 15,
+        "height": 1
+      },
+      "kind": "cache"
+    },
+    {
+      "id": "backend-service",
+      "label": "Backend Service",
+      "shape": "rect",
+      "span": {
+        "row": 4,
+        "col": 24,
+        "width": 17,
+        "height": 1
+      },
+      "kind": "service"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "client",
+      "to": "api-gateway",
+      "label": "request",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 0, "col": 9 },
+        { "row": 0, "col": 10 },
+        { "row": 0, "col": 11 },
+        { "row": 0, "col": 12 },
+        { "row": 0, "col": 13 },
+        { "row": 0, "col": 14 },
+        { "row": 0, "col": 15 },
+        { "row": 0, "col": 16 },
+        { "row": 0, "col": 17 },
+        { "row": 0, "col": 18 },
+        { "row": 0, "col": 19 },
+        { "row": 0, "col": 20 },
+        { "row": 0, "col": 21 },
+        { "row": 0, "col": 22 }
+      ],
+      "labelSpan": {
+        "row": 0,
+        "col": 11,
+        "width": 9,
+        "height": 1
+      }
+    },
+    {
+      "id": "e2",
+      "from": "api-gateway",
+      "to": "rate-limiter",
+      "label": "check quota",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 0, "col": 38 },
+        { "row": 0, "col": 39 },
+        { "row": 0, "col": 40 },
+        { "row": 0, "col": 41 },
+        { "row": 0, "col": 42 },
+        { "row": 0, "col": 43 },
+        { "row": 0, "col": 44 },
+        { "row": 0, "col": 45 },
+        { "row": 0, "col": 46 },
+        { "row": 0, "col": 47 },
+        { "row": 0, "col": 48 },
+        { "row": 0, "col": 49 },
+        { "row": 0, "col": 50 },
+        { "row": 0, "col": 51 },
+        { "row": 0, "col": 52 },
+        { "row": 0, "col": 53 },
+        { "row": 0, "col": 54 },
+        { "row": 0, "col": 55 }
+      ],
+      "labelSpan": {
+        "row": 0,
+        "col": 40,
+        "width": 13,
+        "height": 1
+      }
+    },
+    {
+      "id": "e3",
+      "from": "api-gateway",
+      "to": "backend-service",
+      "label": "allowed",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 1, "col": 30 },
+        { "row": 2, "col": 30 },
+        { "row": 3, "col": 30 }
+      ],
+      "labelSpan": {
+        "row": 2,
+        "col": 32,
+        "width": 9,
+        "height": 1
+      }
+    },
+    {
+      "id": "e4",
+      "from": "rate-limiter",
+      "to": "redis-counter",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 1, "col": 62 },
+        { "row": 2, "col": 62 }
+      ]
+    }
+  ],
+  "groups": [],
+  "texts": [],
+  "warnings": [],
+  "confidence": 1,
+  "meta": {
+    "source": "parser",
+    "layoutHint": "flow",
+    "gridWidth": 71,
+    "gridHeight": 5
+  }
+}

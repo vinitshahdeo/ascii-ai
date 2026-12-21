@@ -1,0 +1,7 @@
+Here's a high-level architecture:
+
+```text
+[Web] --> [API] --> [DB]
+```
+
+The API layer is stateless, so it can scale horizontally.

@@ -1,0 +1,5 @@
+[Client] --(request)--> [API Gateway] --(check quota)--> [Rate Limiter]
+                              |                               |
+                              | (allowed)                     v
+                              v                        [Redis Counter]
+                        [Backend Service]

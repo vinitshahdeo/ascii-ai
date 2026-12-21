@@ -1,0 +1,21 @@
+{
+  "description": "News feed in the bracket-and-pipe style Gemini tends to use; an ASCII + corner.",
+  "source": "synthetic (Gemini-style)",
+  "nodes": [
+    "User",
+    "Load Balancer",
+    "Feed Service",
+    "Feed Cache (Redis)",
+    "Post Service",
+    "Fanout Workers",
+    "Posts DB"
+  ],
+  "edges": [
+    "User -> Load Balancer",
+    "Load Balancer -> Feed Service",
+    "Feed Service -> Feed Cache (Redis)",
+    "Post Service -> Fanout Workers",
+    "Fanout Workers -> Feed Cache (Redis)",
+    "Post Service -> Posts DB"
+  ]
+}

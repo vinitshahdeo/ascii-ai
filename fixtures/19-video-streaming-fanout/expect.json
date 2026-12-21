@@ -1,0 +1,21 @@
+{
+  "description": "Fan-out through an ASCII +----+----+ bus.",
+  "source": "synthetic (ChatGPT-style)",
+  "nodes": [
+    "Uploader",
+    "Upload Service",
+    "Transcoder Queue",
+    "Transcoding Workers",
+    "S3 1080p",
+    "S3 720p",
+    "S3 480p"
+  ],
+  "edges": [
+    "Uploader -> Upload Service",
+    "Upload Service -> Transcoder Queue",
+    "Transcoder Queue -> Transcoding Workers",
+    "Transcoding Workers -> S3 1080p",
+    "Transcoding Workers -> S3 720p",
+    "Transcoding Workers -> S3 480p"
+  ]
+}

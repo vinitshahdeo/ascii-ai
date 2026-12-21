@@ -1,0 +1,15 @@
+{
+  "description": "Fan-in to a queue.",
+  "source": "synthetic",
+  "nodes": [
+    "Service A",
+    "Service B",
+    "Service C",
+    "Kafka"
+  ],
+  "edges": [
+    "Service A -> Kafka",
+    "Service B -> Kafka",
+    "Service C -> Kafka"
+  ]
+}

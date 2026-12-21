@@ -1,0 +1,210 @@
+{
+  "nodes": [
+    {
+      "id": "my-app",
+      "label": "my-app/",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 0,
+        "width": 7,
+        "height": 1
+      }
+    },
+    {
+      "id": "src",
+      "label": "src/",
+      "shape": "rect",
+      "span": {
+        "row": 1,
+        "col": 4,
+        "width": 4,
+        "height": 1
+      }
+    },
+    {
+      "id": "index-ts",
+      "label": "index.ts",
+      "shape": "rect",
+      "span": {
+        "row": 2,
+        "col": 8,
+        "width": 8,
+        "height": 1
+      }
+    },
+    {
+      "id": "routes",
+      "label": "routes/",
+      "shape": "rect",
+      "span": {
+        "row": 3,
+        "col": 8,
+        "width": 7,
+        "height": 1
+      }
+    },
+    {
+      "id": "users-ts",
+      "label": "users.ts",
+      "shape": "rect",
+      "span": {
+        "row": 4,
+        "col": 12,
+        "width": 8,
+        "height": 1
+      }
+    },
+    {
+      "id": "db-ts",
+      "label": "db.ts",
+      "shape": "rect",
+      "span": {
+        "row": 5,
+        "col": 8,
+        "width": 5,
+        "height": 1
+      }
+    },
+    {
+      "id": "package-json",
+      "label": "package.json",
+      "shape": "rect",
+      "span": {
+        "row": 6,
+        "col": 4,
+        "width": 12,
+        "height": 1
+      }
+    },
+    {
+      "id": "readme-md",
+      "label": "README.md",
+      "shape": "rect",
+      "span": {
+        "row": 7,
+        "col": 4,
+        "width": 9,
+        "height": 1
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "my-app",
+      "to": "src",
+      "arrowStart": false,
+      "arrowEnd": false,
+      "style": "solid",
+      "path": [
+        { "row": 1, "col": 0 },
+        { "row": 1, "col": 1 },
+        { "row": 1, "col": 2 }
+      ]
+    },
+    {
+      "id": "e2",
+      "from": "src",
+      "to": "index-ts",
+      "arrowStart": false,
+      "arrowEnd": false,
+      "style": "solid",
+      "path": [
+        { "row": 2, "col": 4 },
+        { "row": 2, "col": 5 },
+        { "row": 2, "col": 6 }
+      ]
+    },
+    {
+      "id": "e3",
+      "from": "src",
+      "to": "routes",
+      "arrowStart": false,
+      "arrowEnd": false,
+      "style": "solid",
+      "path": [
+        { "row": 2, "col": 4 },
+        { "row": 3, "col": 4 },
+        { "row": 3, "col": 5 },
+        { "row": 3, "col": 6 }
+      ]
+    },
+    {
+      "id": "e4",
+      "from": "routes",
+      "to": "users-ts",
+      "arrowStart": false,
+      "arrowEnd": false,
+      "style": "solid",
+      "path": [
+        { "row": 4, "col": 8 },
+        { "row": 4, "col": 9 },
+        { "row": 4, "col": 10 }
+      ]
+    },
+    {
+      "id": "e5",
+      "from": "src",
+      "to": "db-ts",
+      "arrowStart": false,
+      "arrowEnd": false,
+      "style": "solid",
+      "path": [
+        { "row": 2, "col": 4 },
+        { "row": 3, "col": 4 },
+        { "row": 4, "col": 4 },
+        { "row": 5, "col": 4 },
+        { "row": 5, "col": 5 },
+        { "row": 5, "col": 6 }
+      ]
+    },
+    {
+      "id": "e6",
+      "from": "my-app",
+      "to": "package-json",
+      "arrowStart": false,
+      "arrowEnd": false,
+      "style": "solid",
+      "path": [
+        { "row": 1, "col": 0 },
+        { "row": 2, "col": 0 },
+        { "row": 3, "col": 0 },
+        { "row": 4, "col": 0 },
+        { "row": 5, "col": 0 },
+        { "row": 6, "col": 0 },
+        { "row": 6, "col": 1 },
+        { "row": 6, "col": 2 }
+      ]
+    },
+    {
+      "id": "e7",
+      "from": "my-app",
+      "to": "readme-md",
+      "arrowStart": false,
+      "arrowEnd": false,
+      "style": "solid",
+      "path": [
+        { "row": 1, "col": 0 },
+        { "row": 2, "col": 0 },
+        { "row": 3, "col": 0 },
+        { "row": 4, "col": 0 },
+        { "row": 5, "col": 0 },
+        { "row": 6, "col": 0 },
+        { "row": 7, "col": 0 },
+        { "row": 7, "col": 1 },
+        { "row": 7, "col": 2 }
+      ]
+    }
+  ],
+  "groups": [],
+  "texts": [],
+  "warnings": [],
+  "confidence": 1,
+  "meta": {
+    "source": "parser",
+    "gridWidth": 20,
+    "gridHeight": 8,
+    "layoutHint": "tree"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "nodes": [
+    {
+      "id": "order-service-v2",
+      "label": "Order Service v2",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 0,
+        "width": 18,
+        "height": 1
+      },
+      "kind": "service"
+    },
+    {
+      "id": "pub-sub-topic",
+      "label": "Pub-Sub Topic",
+      "shape": "rect",
+      "span": {
+        "row": 0,
+        "col": 23,
+        "width": 15,
+        "height": 1
+      }
+    },
+    {
+      "id": "read-through-cache",
+      "label": "Read-Through Cache",
+      "shape": "rect",
+      "span": {
+        "row": 3,
+        "col": 0,
+        "width": 20,
+        "height": 1
+      },
+      "kind": "cache"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "order-service-v2",
+      "to": "pub-sub-topic",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 0, "col": 19 },
+        { "row": 0, "col": 20 },
+        { "row": 0, "col": 21 }
+      ]
+    },
+    {
+      "id": "e2",
+      "from": "order-service-v2",
+      "to": "read-through-cache",
+      "arrowStart": false,
+      "arrowEnd": true,
+      "style": "solid",
+      "path": [
+        { "row": 1, "col": 8 },
+        { "row": 2, "col": 8 }
+      ]
+    }
+  ],
+  "groups": [],
+  "texts": [
+    {
+      "id": "t1",
+      "text": "Note: the user-facing API is versioned.",
+      "span": {
+        "row": 5,
+        "col": 0,
+        "width": 39,
+        "height": 1
+      }
+    }
+  ],
+  "warnings": [],
+  "confidence": 0.96,
+  "meta": {
+    "source": "parser",
+    "layoutHint": "flow",
+    "gridWidth": 39,
+    "gridHeight": 6
+  }
+}

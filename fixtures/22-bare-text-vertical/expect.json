@@ -1,0 +1,13 @@
+{
+  "description": "Plain-word nodes stacked vertically with | and v.",
+  "source": "synthetic (Gemini-style)",
+  "nodes": [
+    "Mobile Client",
+    "API Gateway",
+    "Order Service"
+  ],
+  "edges": [
+    "Mobile Client -> API Gateway",
+    "API Gateway -> Order Service"
+  ]
+}

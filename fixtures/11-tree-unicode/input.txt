@@ -1,0 +1,8 @@
+my-app/
+├── src/
+│   ├── index.ts
+│   ├── routes/
+│   │   └── users.ts
+│   └── db.ts
+├── package.json
+└── README.md
