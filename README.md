@@ -8,6 +8,12 @@
 </p>
 
 <p align="center">
+  <a href="https://peerlist.io/vinitshahdeo/project/asciiai">
+    <img width="245" height="72" alt="ascii-ai" src="https://github.com/user-attachments/assets/800c1c84-41b8-4598-9497-2507666d21d4">
+  </a>
+</p>
+
+<p align="center">
   <a href="https://asciiai.vercel.app"><img alt="Website: asciiai.vercel.app" src="https://img.shields.io/badge/website-asciiai.vercel.app-5b5bd6?style=flat-square"></a>
   <a href="https://nodejs.org"><img alt="Node.js 20 or later" src="https://img.shields.io/badge/node-%E2%89%A5%2020-5fa04e?style=flat-square&logo=nodedotjs&logoColor=white"></a>
   <a href="https://pnpm.io"><img alt="pnpm 10" src="https://img.shields.io/badge/pnpm-10-f69220?style=flat-square&logo=pnpm&logoColor=white"></a>
@@ -26,12 +32,6 @@
       <source media="(prefers-color-scheme: dark)" srcset="docs/cover-dark.png">
       <img src="docs/cover-light.png" width="100%" alt="ascii-ai: an ASCII architecture diagram on the left becomes a clean, editable diagram on the right">
     </picture>
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://peerlist.io/vinitshahdeo/project/asciiai">
-    <img width="245" height="72" alt="ascii-ai" src="https://github.com/user-attachments/assets/800c1c84-41b8-4598-9497-2507666d21d4">
   </a>
 </p>
 
