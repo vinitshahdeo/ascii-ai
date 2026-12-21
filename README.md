@@ -1,20 +1,39 @@
+<h1 align="center">
+  <img src="apps/web/public/favicon.svg" width="72" height="72" alt=""><br>
+  ascii-ai
+</h1>
+
 <p align="center">
-  <a href="https://peerlist.io/vinitshahdeo/project/asciiai">
-    <img width="490" height="144" alt="ascii-ai" src="https://github.com/user-attachments/assets/800c1c84-41b8-4598-9497-2507666d21d4" />
+  Turn the ASCII diagrams that ChatGPT, Claude and Gemini draw into real, editable diagrams.
+</p>
+
+<p align="center">
+  <a href="https://asciiai.vercel.app"><img alt="Website: asciiai.vercel.app" src="https://img.shields.io/badge/website-asciiai.vercel.app-5b5bd6?style=flat-square"></a>
+  <a href="https://nodejs.org"><img alt="Node.js 20 or later" src="https://img.shields.io/badge/node-%E2%89%A5%2020-5fa04e?style=flat-square&logo=nodedotjs&logoColor=white"></a>
+  <a href="https://pnpm.io"><img alt="pnpm 10" src="https://img.shields.io/badge/pnpm-10-f69220?style=flat-square&logo=pnpm&logoColor=white"></a>
+  <a href="https://www.typescriptlang.org"><img alt="TypeScript 7" src="https://img.shields.io/badge/TypeScript-7-3178c6?style=flat-square&logo=typescript&logoColor=white"></a>
+  <a href="https://react.dev"><img alt="React 19" src="https://img.shields.io/badge/React-19-087ea4?style=flat-square&logo=react&logoColor=white"></a>
+  <a href="https://vite.dev"><img alt="Vite 8" src="https://img.shields.io/badge/Vite-8-646cff?style=flat-square&logo=vite&logoColor=white"></a>
+</p>
+
+<p align="center">
+  <b>Try it at <a href="https://asciiai.vercel.app">asciiai.vercel.app</a></b>, or go straight to the <a href="https://asciiai.vercel.app/app/">editor</a> or the <a href="https://asciiai.vercel.app/guide/">syntax guide</a>.
+</p>
+
+<p align="center">
+  <a href="https://asciiai.vercel.app">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/cover-dark.png">
+      <img src="docs/cover-light.png" width="100%" alt="ascii-ai: an ASCII architecture diagram on the left becomes a clean, editable diagram on the right">
+    </picture>
   </a>
 </p>
 
-
-<h1 align="center">ascii-ai</h1>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/cover-dark.png">
-  <img src="docs/cover-light.png" alt="ascii-ai: an ASCII architecture diagram on the left becomes a clean, editable diagram on the right">
-</picture>
-
-Turn the ASCII diagrams that ChatGPT, Claude and Gemini draw into real, editable diagrams.
-
-**Try it at [asciiai.vercel.app](https://asciiai.vercel.app)**, or go straight to the [editor](https://asciiai.vercel.app/app/) or the [syntax guide](https://asciiai.vercel.app/guide/).
+<p align="center">
+  <a href="https://peerlist.io/vinitshahdeo/project/asciiai">
+    <img width="245" height="72" alt="ascii-ai" src="https://github.com/user-attachments/assets/800c1c84-41b8-4598-9497-2507666d21d4">
+  </a>
+</p>
 
 Paste ASCII art and export it to SVG, PNG, Excalidraw, draw.io, Mermaid or JSON. Everything runs in the browser: there is no server, and nothing is uploaded.
 
