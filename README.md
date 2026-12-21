@@ -1,4 +1,4 @@
-# ascii-ai
+<h1 align="center">ascii-ai</h1>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/cover-dark.png">
